@@ -1,6 +1,6 @@
 ---
 name: sanbao-skill-project-linker
-description: 将本地项目里的 Skill 安装为智能体目录中的链接，统一维护源。用于盘点项目技能、把已安装副本替换成项目链接、迁移 Skill 链接或移除旧入口；不用于配置 MCP 或重装 CLI。
+description: 将本地项目里的 Skill 安装为智能体目录中的链接，统一维护源。用于安装前核对技能源、将已安装副本备份并替换成项目链接、迁移链接或移除旧入口；不用于纯目录一览、配置 MCP 或重装 CLI。
 metadata:
   author: sanbao
   tags: [skills, installation, links]
@@ -22,7 +22,7 @@ Windows 用目录联接（Junction）；macOS / Linux 用目录符号链接。
 
 ## 先确定范围与维护源
 
-- 用户只要求“看看有哪些”时，只盘点，不安装或替换。
+- 用户只要求列出目录中的技能、用途和典型任务时，使用 `sanbao-project-skill-catalog`；安装前确认候选技能时才执行下面的源目录盘点，不因盘点请求安装或替换入口。
 - 读取适用的项目说明。用 `rg --files --hidden -g SKILL.md` 定位，或运行下方 `scan`；后者跳过依赖、Git、缓存及链接目录。
 - 从 frontmatter 的 `name` 确定调用名称，不依赖文件夹名。区分正式使用入口、开发技能、测试夹具、示例和插件分发副本。
 - 同名技能出现在多个工作区时，列出源路径及差异。入口文件哈希相同不代表 references / scripts 完全相同。未指定维护源且不同副本有实质差异时，再询问用户。
