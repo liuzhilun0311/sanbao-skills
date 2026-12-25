@@ -1,0 +1,42 @@
+# Local credentials and configuration; only explicit examples are public.
+**/.env
+**/.env.*
+!**/.env.example
+**/config.json
+**/config.json.*
+**/credentials.json
+**/secrets.json
+*.pem
+*.key
+/config/*
+!/config/config.example.json
+/config/extend.md
+
+# Local data, generated audio, request text, and resumable output.
+/data/
+/samples/
+/output/
+/outputs/
+/voiceover/
+/tmp/
+/temp/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.pcm
+**/manifest.json
+**/checkpoint.json
+*.log
+*.tmp
+
+# Python environments and operating system metadata.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db

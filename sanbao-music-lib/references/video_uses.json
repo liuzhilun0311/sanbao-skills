@@ -1,0 +1,312 @@
+{
+  "libraries": {
+    "bgm": {
+      "basis": "参考本地 OpenMontage 的视频类型与本曲库公开介绍；用于跨项目选曲，不是 OpenMontage 官方分类或逐首试听结论。",
+      "references": [
+        "F:/projects/origin/OpenMontage/README_zh-CN.md",
+        "F:/projects/origin/OpenMontage/PROMPT_GALLERY.md",
+        "F:/projects/origin/OpenMontage/skills/creative/music-gen-usage.md",
+        "F:/projects/origin/OpenMontage/docs/bgm-montage-lite.md"
+      ],
+      "uses": [
+        {
+          "key": "explainer",
+          "name": "知识讲解与教学",
+          "description": "科普、英语资料说明、操作原理、教程；信息表达和旁白为主，按内容选择平实或轻快的背景。",
+          "query": "口播 解说",
+          "categories": [
+            "ambient",
+            "chill",
+            "scoring",
+            "electronic"
+          ],
+          "sourceTerms": [
+            "people talking",
+            "verbal messages",
+            "explainers",
+            "underscore",
+            "without melody",
+            "tutorial"
+          ],
+          "note": "分类不证明适合人声铺底；英语听力、跟读和发音示范段落还需要避免配乐遮挡。"
+        },
+        {
+          "key": "promo",
+          "name": "产品宣传与资料推广",
+          "description": "产品广告、学习资料推广、课程介绍、品牌展示；优先寻找公开说明中适合广告、积极或有推动感的音乐。",
+          "query": "广告 积极",
+          "categories": [
+            "upbeat",
+            "electronic",
+            "chill"
+          ],
+          "sourceTerms": [
+            "commercial",
+            "commercials",
+            "advertising",
+            "corporate"
+          ],
+          "note": "并非所有宣传都需要欢快；严肃品牌、情绪广告也可选抒情或电影感方向。"
+        },
+        {
+          "key": "demo",
+          "name": "软件演示与科技展示",
+          "description": "屏幕录制、应用功能演示、数码展示、技术产品介绍；以操作展示和现代感为选曲线索。",
+          "query": "科技 解说",
+          "categories": [
+            "electronic",
+            "chill",
+            "ambient",
+            "upbeat"
+          ],
+          "sourceTerms": [
+            "technology",
+            "innovation",
+            "explainers",
+            "corporate",
+            "modern",
+            "minimalistic"
+          ],
+          "note": "演示中有密集讲解时参考口播需求；无旁白的产品展示可采用更鲜明的节奏。"
+        },
+        {
+          "key": "documentary",
+          "name": "纪录叙事与人文",
+          "description": "历史事件、人物小传、旅行人文、纪录片与视频随笔；按题材、叙事基调和公开介绍选曲。",
+          "query": "叙事 温暖",
+          "categories": [
+            "scoring",
+            "world",
+            "ballad",
+            "ambient"
+          ],
+          "sourceTerms": [
+            "documentary",
+            "natgeo",
+            "discovery",
+            "reflective",
+            "pensive",
+            "nostalgic",
+            "atmospheric"
+          ],
+          "note": "人文、自然和历史并非同一种情绪；必要时再加温暖、悲伤、庄严等检索词。"
+        },
+        {
+          "key": "story",
+          "name": "情感故事与成长",
+          "description": "亲情、回忆、人物成长、励志故事及温情动画；根据公开说明中的情感方向寻找候选。",
+          "query": "温暖 励志",
+          "categories": [
+            "romance",
+            "ballad",
+            "scoring",
+            "upbeat"
+          ],
+          "sourceTerms": [
+            "emotional",
+            "sentimental",
+            "warm",
+            "sad",
+            "romantic",
+            "inspiring",
+            "self reflection"
+          ],
+          "note": "悲伤、温情与振奋需要分别判断，不能仅凭曲名认定有情绪转折。"
+        },
+        {
+          "key": "playful",
+          "name": "轻松趣味与儿童",
+          "description": "趣味知识、少儿资料、轻喜剧、俏皮动画；选择亲切活泼或诙谐方向，结合受众判断。",
+          "query": "欢快",
+          "categories": [
+            "upbeat",
+            "comedy"
+          ],
+          "sourceTerms": [
+            "playful",
+            "cheerful",
+            "whimsical",
+            "fun",
+            "children",
+            "kids",
+            "toddler",
+            "ukulele"
+          ],
+          "note": "诙谐类含暗黑喜剧等曲目，不能把整个分类直接视为适合儿童。"
+        },
+        {
+          "key": "cinematic",
+          "name": "电影感与预告",
+          "description": "品牌预告、史诗叙事、动作展示、科幻短片；按公开介绍中的宏大、戏剧或紧张方向选曲。",
+          "query": "史诗 cinematic",
+          "categories": [
+            "epic",
+            "scoring",
+            "electronic"
+          ],
+          "sourceTerms": [
+            "epic",
+            "cinematic",
+            "dramatic",
+            "trailer",
+            "orchestra",
+            "triumph"
+          ],
+          "note": "大编制或强烈情绪未必适合密集口播；介绍中的高潮时间只有明确提供时才引用。"
+        },
+        {
+          "key": "suspense",
+          "name": "悬疑与危机",
+          "description": "案件解说、谜题、秘密调查、危险情节；在悬念、紧张和恐怖之间按内容强度区分。",
+          "query": "悬疑",
+          "categories": [
+            "horror",
+            "scoring",
+            "epic",
+            "electronic"
+          ],
+          "sourceTerms": [
+            "suspense",
+            "suspensful",
+            "suspens",
+            "mysterious",
+            "tension",
+            "creepy",
+            "horror",
+            "foreboding"
+          ],
+          "note": "悬疑不等于惊吓，温和谜题不应默认使用强恐怖方向。"
+        },
+        {
+          "key": "montage",
+          "name": "节奏剪辑与运动",
+          "description": "素材混剪、运动、竞速、游戏和无旁白的音乐主导剪辑；以公开说明中的节奏和能量为线索。",
+          "query": "driving energetic",
+          "categories": [
+            "dance",
+            "electronic",
+            "rap",
+            "ragga",
+            "upbeat"
+          ],
+          "sourceTerms": [
+            "driving",
+            "energetic",
+            "rhythm",
+            "beat",
+            "drums",
+            "dance",
+            "groove",
+            "fast"
+          ],
+          "note": "当前不测量 BPM、节拍点或循环衔接；需要卡点时交给视频项目已有流程。"
+        },
+        {
+          "key": "ambient",
+          "name": "氛围画面与舒缓展示",
+          "description": "无旁白的风景、环境动画、慢节奏画面、阅读与生活展示；以平静、梦幻或空间氛围为线索。",
+          "query": "放松 温暖",
+          "categories": [
+            "ambient",
+            "chill",
+            "world",
+            "romance"
+          ],
+          "sourceTerms": [
+            "peaceful",
+            "serene",
+            "relaxing",
+            "relaxed",
+            "ambient",
+            "dreamy",
+            "soft"
+          ],
+          "note": "氛围类也包含焦虑、阴暗等曲目，仍需看单曲介绍。"
+        }
+      ]
+    },
+    "music": {
+      "basis": "本地歌曲分类的选曲参考；不代表逐首试听或测量结果。",
+      "uses": [
+        {
+          "key": "explainer",
+          "name": "知识讲解与教学",
+          "query": "器乐 钢琴",
+          "categories": [
+            "instrumental"
+          ],
+          "sourceTerms": [],
+          "note": "具体版本及人声情况仍需核对。"
+        },
+        {
+          "key": "promo",
+          "name": "产品宣传与资料推广",
+          "query": "展示 成长",
+          "categories": [
+            "instrumental",
+            "uplifting",
+            "dance"
+          ],
+          "sourceTerms": [],
+          "note": "按旁白和产品基调选曲，不固定为一种情绪。"
+        },
+        {
+          "key": "documentary",
+          "name": "旅行与人文记录",
+          "query": "旅行 记录",
+          "categories": [
+            "folk",
+            "chinese",
+            "instrumental"
+          ],
+          "sourceTerms": [],
+          "note": "旅行、传统文化和人物故事需要不同音乐方向。"
+        },
+        {
+          "key": "story",
+          "name": "情感故事与成长",
+          "query": "情感 成长 温暖",
+          "categories": [
+            "pop",
+            "folk",
+            "uplifting"
+          ],
+          "sourceTerms": [],
+          "note": "分类标签不代表具体歌词内容或感情变化。"
+        },
+        {
+          "key": "playful",
+          "name": "趣味与儿童",
+          "query": "亲子 儿童",
+          "categories": [
+            "playful"
+          ],
+          "sourceTerms": [],
+          "note": "根据实际受众和片段选择。"
+        },
+        {
+          "key": "montage",
+          "name": "卡点混剪与运动",
+          "query": "卡点 运动",
+          "categories": [
+            "dance",
+            "foreign"
+          ],
+          "sourceTerms": [],
+          "note": "节拍点和剪辑节奏交给视频项目的后续处理。"
+        },
+        {
+          "key": "ambient",
+          "name": "风景与舒缓展示",
+          "query": "风景 阅读",
+          "categories": [
+            "instrumental",
+            "folk"
+          ],
+          "sourceTerms": [],
+          "note": "具体强度、编配与旁白适配未经逐首验证。"
+        }
+      ]
+    }
+  }
+}

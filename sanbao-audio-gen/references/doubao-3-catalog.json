@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "model": "doubao-seed-tts-3.0",
+  "checkedOn": "2026-11-26",
+  "sources": {
+    "voices": "https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1",
+    "tags": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices"
+  },
+  "voices": [
+    {
+      "id": "multi_female_tuanzi_v3_uranus_bigtts",
+      "name": "团子",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_taocheng_v3_uranus_bigtts",
+      "name": "小天",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_m191_v3_uranus_bigtts",
+      "name": "云舟",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_zhixingnv_v3_uranus_bigtts",
+      "name": "知性女声",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_xinlingjitang_v3_uranus_bigtts",
+      "name": "心灵鸡汤",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_jamie_v3_uranus_bigtts",
+      "name": "Jamie",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "通用场景",
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_wenrouxiaoya_v3_uranus_bigtts",
+      "name": "温柔小雅",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_youyoujunzi_v3_uranus_bigtts",
+      "name": "悠悠君子",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_wenroushunv_v3_uranus_bigtts",
+      "name": "温柔淑女",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_yangguangqingnian_v3_uranus_bigtts",
+      "name": "阳光青年",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "通用场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_kefunvsheng_v3_uranus_bigtts",
+      "name": "暖阳女声",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_huoliyingxiao_nv_v3_uranus_bigtts",
+      "name": "活力小满",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_wenroucuishou_lingling_v3_uranus_bigtts",
+      "name": "外呼凌凌",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_jietingkefu_wanjun_v3_uranus_bigtts",
+      "name": "客服婉君",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_yingxiaokefu_xiaonan_v3_uranus_bigtts",
+      "name": "营销小楠",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_sarah_v3_uranus_bigtts",
+      "name": "Sarah",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_wenrouzhishijieshuonv_v3_uranus_bigtts",
+      "name": "Megan",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_scarlet_p1_v3_uranus_bigtts",
+      "name": "Scarlet",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_lana_del_rey_parky_s_p1_v3_uranus_bigtts",
+      "name": "Ivy",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_jenny_v3_uranus_bigtts",
+      "name": "Jenny",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "客服场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_yingyujiaoxue_v3_uranus_bigtts",
+      "name": "Tina老师",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_zendaya_p1_v3_uranus_bigtts",
+      "name": "Zendaya",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_myra_cmb_v3_uranus_bigtts",
+      "name": "Sunny",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_myra_v3_uranus_bigtts",
+      "name": "Myra",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_michael_kevin_v3_uranus_bigtts",
+      "name": "Michael_Kevin",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_michael_v3_uranus_bigtts",
+      "name": "Hank",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_mel_v3_uranus_bigtts",
+      "name": "Mel",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_kevin_v3_uranus_bigtts",
+      "name": "Kevin",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_josh_coery_v3_uranus_bigtts",
+      "name": "Josiah",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "教学场景"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_xiaoxue_v3_uranus_bigtts",
+      "name": "儿童绘本",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_xuanyijieshuo_v3_uranus_bigtts",
+      "name": "悬疑解说",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_shaoergushi_v3_uranus_bigtts",
+      "name": "少儿故事",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_shenyeboke_v3_uranus_bigtts",
+      "name": "深夜播客",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_qingcang_v3_uranus_bigtts",
+      "name": "擎苍",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_m208_v3_uranus_bigtts",
+      "name": "Levi",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_audiobooknick_v3_uranus_bigtts",
+      "name": "Peter",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_mpho_v3_uranus_bigtts",
+      "name": "Owen",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_benukaudiobook_v3_uranus_bigtts",
+      "name": "Tobias",
+      "aliases": [],
+      "language": "英语（英式口音）",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_marcus_v3_uranus_bigtts",
+      "name": "Marcus",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "有声阅读"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_tvbnv_v3_uranus_bigtts",
+      "name": "TVB女声",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_yizhipiannan_v3_uranus_bigtts",
+      "name": "译制片男",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_qiaopinv_v3_uranus_bigtts",
+      "name": "俏皮女声",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_sunwukong_v3_uranus_bigtts",
+      "name": "猴哥",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_peiqi_v3_uranus_bigtts",
+      "name": "佩奇猪",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_ruyayichen_v3_uranus_bigtts",
+      "name": "儒雅逸辰",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_mizai_v3_uranus_bigtts",
+      "name": "黑猫侦探社咪仔",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_liangsangmengzai_v3_uranus_bigtts",
+      "name": "亮嗓萌仔",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_liuchangnv_v3_uranus_bigtts",
+      "name": "流畅女声",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_lanyinmianbao_v3_uranus_bigtts",
+      "name": "懒音绵宝",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "视频配音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_vv_xi_v3_uranus_bigtts",
+      "name": "Vivi",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "陪聊"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_xiaohe_taiwan_v3_uranus_bigtts",
+      "name": "小何",
+      "aliases": [],
+      "language": "中文",
+      "scenes": [
+        "陪聊"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_sichuandialectfemalevoicedb_3_v3_uranus_bigtts",
+      "name": "安逸川妹",
+      "aliases": [],
+      "language": "四川话",
+      "scenes": [
+        "陪聊,趣味口音,四川口音",
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_tim_v3_uranus_bigtts",
+      "name": "Tim",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊,外语音色,美式英语"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_stokie_v3_uranus_bigtts",
+      "name": "Stokie",
+      "aliases": [],
+      "language": "英语（英式口音）",
+      "scenes": [
+        "陪聊,外语音色,英式英语"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_lisa_v3_uranus_bigtts",
+      "name": "Lisa",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊,外语音色,美式英语"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_lisaamused_v3_uranus_bigtts",
+      "name": "Grace",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊,外语音色,美式英语"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_dacey_v3_uranus_bigtts",
+      "name": "Dacey",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊,外语音色,美式英语"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_emompho_v3_uranus_bigtts",
+      "name": "Mpho",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_emosarah_v3_uranus_bigtts",
+      "name": "Naomi",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "陪聊"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_changshadialectfemalevoicedb_1_v3_uranus_bigtts",
+      "name": "长沙小湘",
+      "aliases": [],
+      "language": "长沙话",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_cantonesemalevoicedb_3_v3_uranus_bigtts",
+      "name": "粤语小滨",
+      "aliases": [],
+      "language": "粤语（香港口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_henandialectfemalevoicedb_1_v3_uranus_bigtts",
+      "name": "豫州小妮",
+      "aliases": [],
+      "language": "河南话",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_cantonesefemalevoicedb_4_v3_uranus_bigtts",
+      "name": "粤语小洁",
+      "aliases": [],
+      "language": "粤语（香港口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_sharron_v3_uranus_bigtts",
+      "name": "Sharron",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_motivational-coach_v3_uranus_bigtts",
+      "name": "Rory",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_female_rachel_p1_v3_uranus_bigtts",
+      "name": "Rachel",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_michael-mouse_v3_uranus_bigtts",
+      "name": "Chip",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    },
+    {
+      "id": "multi_male_joker_v3_uranus_bigtts",
+      "name": "Joker",
+      "aliases": [],
+      "language": "英语（美式口音）",
+      "scenes": [
+        "趣味口音"
+      ],
+      "capabilities": "指令遵循、跨语种、情感标签"
+    }
+  ],
+  "controls": {
+    "emotion": [
+      {
+        "name": "开心",
+        "tag": "happy"
+      },
+      {
+        "name": "兴奋",
+        "tag": "excited"
+      },
+      {
+        "name": "无聊",
+        "tag": "bored"
+      },
+      {
+        "name": "伤心",
+        "tag": "sad"
+      },
+      {
+        "name": "难受",
+        "tag": "distressed"
+      },
+      {
+        "name": "生气",
+        "tag": "angry"
+      },
+      {
+        "name": "紧张",
+        "tag": "nervous"
+      },
+      {
+        "name": "害怕",
+        "tag": "fearful"
+      },
+      {
+        "name": "惊慌",
+        "tag": "panicked"
+      },
+      {
+        "name": "惊讶",
+        "tag": "surprised"
+      },
+      {
+        "name": "厌恶",
+        "tag": "disgusted"
+      },
+      {
+        "name": "好奇",
+        "tag": "curious"
+      },
+      {
+        "name": "疑惑",
+        "tag": "puzzled"
+      },
+      {
+        "name": "自信",
+        "tag": "confident"
+      },
+      {
+        "name": "严肃",
+        "tag": "serious"
+      },
+      {
+        "name": "命令",
+        "tag": "commanding"
+      },
+      {
+        "name": "恳求",
+        "tag": "pleading"
+      },
+      {
+        "name": "安慰",
+        "tag": "reassuring"
+      },
+      {
+        "name": "讽刺",
+        "tag": "sarcastic"
+      },
+      {
+        "name": "失望",
+        "tag": "disappointed"
+      },
+      {
+        "name": "绝望",
+        "tag": "hopeless"
+      },
+      {
+        "name": "急切",
+        "tag": "desperate"
+      },
+      {
+        "name": "懊恼",
+        "tag": "frustrated"
+      },
+      {
+        "name": "担心",
+        "tag": "worried"
+      },
+      {
+        "name": "尴尬",
+        "tag": "embarrassed"
+      },
+      {
+        "name": "内疚",
+        "tag": "guilty"
+      },
+      {
+        "name": "同情",
+        "tag": "sympathetic"
+      },
+      {
+        "name": "冷淡",
+        "tag": "indifferent"
+      }
+    ],
+    "delivery": [
+      {
+        "name": "笑着说",
+        "tag": "laughing"
+      },
+      {
+        "name": "哭着说",
+        "tag": "crying"
+      },
+      {
+        "name": "边想边说",
+        "tag": "thoughtful"
+      },
+      {
+        "name": "匆忙地说",
+        "tag": "hurried"
+      },
+      {
+        "name": "结巴",
+        "tag": "stammering"
+      },
+      {
+        "name": "耳语",
+        "tag": "whispering"
+      },
+      {
+        "name": "轻柔",
+        "tag": "soft"
+      },
+      {
+        "name": "大喊",
+        "tag": "shouting"
+      },
+      {
+        "name": "嘟囔",
+        "tag": "muttering"
+      },
+      {
+        "name": "虚弱",
+        "tag": "weak"
+      },
+      {
+        "name": "疲惫",
+        "tag": "tired"
+      },
+      {
+        "name": "忍痛说",
+        "tag": "in pain"
+      },
+      {
+        "name": "喘着说",
+        "tag": "panting"
+      },
+      {
+        "name": "声音发抖",
+        "tag": "trembling"
+      }
+    ],
+    "rhythm": [
+      {
+        "name": "极慢",
+        "tag": "very slow"
+      },
+      {
+        "name": "慢速",
+        "tag": "slow"
+      },
+      {
+        "name": "快速",
+        "tag": "fast"
+      },
+      {
+        "name": "极快",
+        "tag": "very fast"
+      }
+    ],
+    "pitch": [
+      {
+        "name": "极低音",
+        "tag": "very low pitch"
+      },
+      {
+        "name": "低音",
+        "tag": "low pitch"
+      },
+      {
+        "name": "高音",
+        "tag": "high pitch"
+      },
+      {
+        "name": "极高音",
+        "tag": "very high pitch"
+      }
+    ],
+    "volume": [
+      {
+        "name": "极小声",
+        "tag": "very quiet"
+      },
+      {
+        "name": "小声",
+        "tag": "quiet"
+      },
+      {
+        "name": "大声",
+        "tag": "loud"
+      },
+      {
+        "name": "极大声",
+        "tag": "very loud"
+      }
+    ],
+    "vocal": [
+      {
+        "name": "笑声",
+        "tag": "laughs"
+      },
+      {
+        "name": "轻笑",
+        "tag": "chuckles"
+      },
+      {
+        "name": "咯咯笑",
+        "tag": "giggles"
+      },
+      {
+        "name": "呜咽",
+        "tag": "whimpers"
+      },
+      {
+        "name": "哭声",
+        "tag": "cries"
+      },
+      {
+        "name": "抽泣",
+        "tag": "sobs"
+      },
+      {
+        "name": "放声哭",
+        "tag": "wails"
+      },
+      {
+        "name": "尖叫",
+        "tag": "screams"
+      },
+      {
+        "name": "嗤笑",
+        "tag": "scoffs"
+      },
+      {
+        "name": "吸气",
+        "tag": "inhales"
+      },
+      {
+        "name": "深吸气",
+        "tag": "inhales deeply"
+      },
+      {
+        "name": "倒吸气",
+        "tag": "gasps"
+      },
+      {
+        "name": "呼气",
+        "tag": "exhales"
+      },
+      {
+        "name": "急呼气",
+        "tag": "exhales sharply"
+      },
+      {
+        "name": "叹气",
+        "tag": "sighs"
+      },
+      {
+        "name": "急喘",
+        "tag": "pants"
+      },
+      {
+        "name": "喘鸣声",
+        "tag": "wheezing"
+      },
+      {
+        "name": "清嗓子",
+        "tag": "clears throat"
+      },
+      {
+        "name": "咳嗽声",
+        "tag": "coughs"
+      },
+      {
+        "name": "哼声",
+        "tag": "grunts"
+      },
+      {
+        "name": "痛哼",
+        "tag": "groans"
+      },
+      {
+        "name": "吸鼻子",
+        "tag": "sniffs"
+      },
+      {
+        "name": "喷嚏声",
+        "tag": "sneezes"
+      },
+      {
+        "name": "咂嘴",
+        "tag": "smacks lips"
+      },
+      {
+        "name": "弹舌",
+        "tag": "clicks tongue"
+      },
+      {
+        "name": "打哈欠",
+        "tag": "yawns"
+      },
+      {
+        "name": "狂笑",
+        "tag": "laughing hysterically"
+      },
+      {
+        "name": "吞咽",
+        "tag": "swallows"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+interface:
+  display_name: "sanbao-xuexi-ziliao-baozang(学习资料_宝藏)"
+  short_description: "按指定模块采集网盘资料、目录和全部展示图"
+  default_prompt: "Use $sanbao-xuexi-ziliao-baozang to collect the specified 学习资料大宝藏 module and its requested submodules."
+
+policy:
+  allow_implicit_invocation: true
+

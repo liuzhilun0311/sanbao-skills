@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-skill-explainer(技能解读)"
+  short_description: "查看技能总览或详细解读指定技能，说明启用状态、是否自建和官方来源"
+  default_prompt: "使用 $sanbao-skill-explainer：未指定目标时展示 Skill、能做什么、状态、是否自建、官方来源五列总览；指定目标时详细解读技能，两种模式都核对自建情况与官方来源，无法确认时明确标注。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "sanbao-audio-gen(语音生成)"
+  short_description: "Browse, audition, and generate Doubao and Bailian voiceovers"

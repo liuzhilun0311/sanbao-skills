@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-watermark-gen(水印生成)"
+  short_description: "为 PDF、HTML 和图片添加文字或 Logo 水印，支持透明背景、批量处理及预览"
+  default_prompt: "使用 $sanbao-watermark-gen 为指定 PDF、HTML 或图片添加文字或图片 Logo 水印，先展示预览，确认后生成结果。"

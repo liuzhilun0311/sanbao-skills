@@ -1,0 +1,14 @@
+{
+  "doubao": {
+    "model": "doubao-seed-tts-3.0",
+    "voice": "multi_female_tuanzi_v3_uranus_bigtts",
+    "key_env": "DOUBAO_TTS_API_KEY"
+  },
+  "bailian": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "longanhuan_v3.1",
+    "region": "china",
+    "workspace": "<your-workspace-id>",
+    "key_env": "DASHSCOPE_API_KEY"
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "sanbao-music-lib(本地音乐库)"
+  short_description: "在本地配乐与歌曲库选曲，保留库名和编号，支持试听定位与素材复制"
+  default_prompt: "使用 $sanbao-music-lib，根据当前视频内容从配乐库和歌曲库挑选候选，说明适用方向并返回试听定位与真实文件路径。"
+policy:
+  allow_implicit_invocation: true

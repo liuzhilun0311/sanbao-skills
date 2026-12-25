@@ -1,0 +1,6 @@
+interface:
+  display_name: "sanbao-video-gen(视频生成)"
+  short_description: "使用 Seedance 或 MiniMax 生成视频，支持首尾帧、参考图、参考视频和素材管理"
+  default_prompt: "使用 $sanbao-video-gen 制作一段海浪拍打沙滩的五秒视频，提交前确认生成设置。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,19 @@
+# Local environments and interpreter caches
+**/.venv/
+**/venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+
+# Local credentials; keep explicit examples publishable
+**/.env
+**/.env.*
+!**/.env.example
+**/credentials.json
+**/secrets.json
+
+# Generated evaluation output and OS metadata
+reports/
+**/.DS_Store
+**/Thumbs.db

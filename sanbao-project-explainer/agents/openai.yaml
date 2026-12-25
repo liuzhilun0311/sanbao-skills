@@ -1,0 +1,3 @@
+interface:
+  display_name: "sanbao-project-explainer(项目解读)"
+  short_description: "只读解读软件项目和代码仓库，说明用途、智能体接入、使用条件与首次任务"

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语音试听库</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #202923; background: #fafcfb; font-family: "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+    header { padding: 28px 32px 20px; background: white; border-bottom: 1px solid #dce4df; }
+    h1 { font-size: 25px; margin: 0 0 18px; font-weight: 700; }
+    .toolbar { display: flex; gap: 18px; align-items: end; flex-wrap: wrap; }
+    label { display: grid; gap: 7px; font-size: 13px; }
+    input, select { font: inherit; color: inherit; height: 40px; border: 1px solid #abbcb1; border-radius: 4px; background: white; padding: 0 12px; }
+    input { width: min(360px, 82vw); }
+    #count { color: #547060; font-size: 13px; padding-bottom: 10px; }
+    main { padding: 20px 32px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; background: white; }
+    th { text-align: left; font-size: 13px; color: #64716a; font-weight: 600; background: #f0f5f2; }
+    th, td { padding: 16px; border-bottom: 1px solid #dce4df; vertical-align: top; }
+    td { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+    td:nth-child(1) { width: 20%; }
+    td:nth-child(2) { width: 24%; }
+    td:nth-child(3) { width: 27%; }
+    small { display: block; font-size: 12px; color: #68776f; margin-top: 6px; }
+    strong { font-size: 16px; color: #236445; }
+    audio { width: 250px; max-width: 100%; height: 38px; }
+    #empty { padding: 70px 0; color: #68776f; text-align: center; }
+    [hidden] { display: none !important; }
+    @media(max-width: 600px) { header { padding: 24px 16px 16px; } main { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>语音试听库</h1>
+    <div class="toolbar">
+      <label>搜索<input id="query" type="search" placeholder="音色、情绪或试听文案"></label>
+      <label>音色<select id="voice"><option value="">全部音色</option>{{VOICES}}</select></label>
+      <span id="count">{{COUNT}} 条试听</span>
+    </div>
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>音色</th><th>声音组合</th><th>文案</th><th>试听</th></tr></thead>
+      <tbody>{{ROWS}}</tbody>
+    </table>
+    <div id="empty">暂无试听记录</div>
+  </main>
+  <script>
+    const query = document.getElementById("query");
+    const voice = document.getElementById("voice");
+    const rows = [...document.querySelectorAll("tbody tr")];
+    function filter() {
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !(row.dataset.search.toLowerCase().includes(query.value.toLowerCase())
+          && (!voice.value || row.dataset.voice === voice.value));
+        if (!row.hidden) count++;
+      }
+      document.getElementById("count").textContent = `${count} 条试听`;
+      document.getElementById("empty").hidden = count > 0;
+    }
+    query.addEventListener("input", filter);
+    voice.addEventListener("change", filter);
+    document.querySelectorAll("audio").forEach(audio => audio.addEventListener("play", () => {
+      document.querySelectorAll("audio").forEach(other => { if (other !== audio) other.pause(); });
+    }));
+    filter();
+  </script>
+</body>
+</html>

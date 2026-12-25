@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-music-download(歌曲下载)"
+  short_description: "按歌名清单精确匹配歌曲，校验完整时长与音频，保留原格式并去重入库"
+  default_prompt: "使用 $sanbao-music-download 按歌名清单补齐本地歌曲，保留原音质并核验完整文件。"

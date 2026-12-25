@@ -1,0 +1,1904 @@
+{
+  "schemaVersion": 1,
+  "model": "qwen-audio-3.1-tts-flash",
+  "checkedOn": "2026-11-26",
+  "sources": {
+    "voices": "https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list"
+  },
+  "voices": [
+    {
+      "id": "longanhuan_v3.1",
+      "name": "龙安欢_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanlingxin_v3.1",
+      "name": "龙安灵心_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanfengyue_v3.1",
+      "name": "龙安风悦_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xunanchuan_v3.1",
+      "name": "许南川",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "yuxiaoyun_v3.1",
+      "name": "于小云",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "广告营销",
+        "广播",
+        "客服助手",
+        "旁白"
+      ],
+      "capabilities": "元气、亲切、自然 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qiaoxiaojiao_v3.1",
+      "name": "乔小娇",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "广告营销",
+        "客服助手",
+        "有声书"
+      ],
+      "capabilities": "俏丽、可爱 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xiaxiaochen_v3.1",
+      "name": "夏小晨",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "广告营销",
+        "有声书"
+      ],
+      "capabilities": "元气、明亮 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "anmingyuan_v3.1",
+      "name": "安明远",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "广告营销",
+        "有声书",
+        "旁白"
+      ],
+      "capabilities": "清亮、自然 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "wenhuaiqing_v3.1",
+      "name": "温怀清",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "儿童故事",
+        "客服助手",
+        "广告营销",
+        "新闻播报"
+      ],
+      "capabilities": "清亮、柔和 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "anxiaolan_v3.1",
+      "name": "安小岚",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "客服助手",
+        "旁白",
+        "新闻播报",
+        "广告营销"
+      ],
+      "capabilities": "清甜、纯净 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xieshurou_v3.1",
+      "name": "谢舒柔",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "客服助手",
+        "旁白"
+      ],
+      "capabilities": "柔和、自然、知性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "baiqinglan_v3.1",
+      "name": "白清岚",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手",
+        "客服助手"
+      ],
+      "capabilities": "明亮、清纯 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xuyuyuan_v3.1",
+      "name": "许玉远",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "广告营销",
+        "新闻播报",
+        "旁白",
+        "客服助手",
+        "有声书"
+      ],
+      "capabilities": "知性、成熟、质感 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "anruorou_v3.1",
+      "name": "安若柔",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "旁白",
+        "语音助手"
+      ],
+      "capabilities": "气声、知性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "wenhuaizhi_v3.1",
+      "name": "闻怀之",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "新闻播报",
+        "广告营销",
+        "客服助手",
+        "旁白"
+      ],
+      "capabilities": "稳重、成熟 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xiaoxingzhi_v3.1",
+      "name": "萧行之",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "新闻播报",
+        "有声书",
+        "旁白",
+        "客服助手"
+      ],
+      "capabilities": "端庄、贵气 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "guyunshu_v3.1",
+      "name": "顾云舒",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "音乐电台",
+        "客服助手",
+        "有声书",
+        "旁白"
+      ],
+      "capabilities": "成熟、稳重 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "huozhuoshi_v3.1",
+      "name": "霍拙石",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "有声书",
+        "广告营销",
+        "旁白"
+      ],
+      "capabilities": "清亮 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "yeqinghe_v3.1",
+      "name": "叶清禾",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "广告营销",
+        "旁白",
+        "客服助手"
+      ],
+      "capabilities": "亲切、温柔 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "yunhuanhuan_v3.1",
+      "name": "云欢欢",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "旁白",
+        "客服助手"
+      ],
+      "capabilities": "高亢、热情 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xuxiaoqiao_v3.1",
+      "name": "徐小俏",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书",
+        "旁白",
+        "客服助手"
+      ],
+      "capabilities": "自然、俏皮 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "baianran_v3.1",
+      "name": "白安然",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "配音讲解",
+        "有声书",
+        "旁白"
+      ],
+      "capabilities": "低沉、浑厚、气声 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "xuyanchu_v3.1",
+      "name": "许言初",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "新闻播报",
+        "有声书"
+      ],
+      "capabilities": "沉稳、磁性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "yezhiqing_v3.1",
+      "name": "叶知晴",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "儿童故事",
+        "客服助手",
+        "语音助手"
+      ],
+      "capabilities": "轻快、自然 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "andi_v3.1",
+      "name": "安迪",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "ABC口音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "anyuqing_v3.1",
+      "name": "安语晴",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手",
+        "旁白",
+        "新闻播报"
+      ],
+      "capabilities": "甜妹 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "linxiaoling_v3.1",
+      "name": "林小灵",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "甜妹 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longfeifei_v3.1",
+      "name": "龙菲菲_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "甜妹 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longjing_v3.1",
+      "name": "龙婧_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "新闻播报"
+      ],
+      "capabilities": "质感、沉稳 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longqiang_v3.1",
+      "name": "龙嫱_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "浪漫、风情 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longyan_v3.1",
+      "name": "龙颜_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "温暖、自然、亲切 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longxiaobai_v3.1",
+      "name": "龙小白_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "新闻播报"
+      ],
+      "capabilities": "磁性、质感 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longyue_v3.1",
+      "name": "龙悦_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书"
+      ],
+      "capabilities": "温暖、磁性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longcheng_v3.1",
+      "name": "龙橙_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "智慧、磁性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longlaotie_v3.1",
+      "name": "龙老铁_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "方言"
+      ],
+      "capabilities": "东北、直率 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longshao_v3.1",
+      "name": "龙邵_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "积极、元气 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longshu_v3.1",
+      "name": "龙书_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "新闻播报"
+      ],
+      "capabilities": "沉稳、磁性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longze_v3.1",
+      "name": "龙泽_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "温暖、元气、自然 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longhao_v3.1",
+      "name": "龙浩_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "多情、忧郁 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longjin_v3.1",
+      "name": "龙津_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "诗词朗诵"
+      ],
+      "capabilities": "优雅、温润 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longnan_v3.1",
+      "name": "龙楠_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "有声书"
+      ],
+      "capabilities": "睿智 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longshuo_v3.1",
+      "name": "龙硕_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "新闻播报"
+      ],
+      "capabilities": "博才、干练 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longtian_v3.1",
+      "name": "龙天_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "磁性、理智 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longxiaocheng_v3.1",
+      "name": "龙小诚_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "磁性、低音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longke_v3.1",
+      "name": "龙可_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "儿童",
+      "scenes": [
+        "童声"
+      ],
+      "capabilities": "懵懂 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "loongbella_v3.1",
+      "name": "Bella_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "英文",
+        "新闻播报"
+      ],
+      "capabilities": "干练、磁性、知性 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Emily_v3.1",
+      "name": "Emily",
+      "aliases": [],
+      "language": "英式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Luna_v3.1",
+      "name": "Luna",
+      "aliases": [],
+      "language": "英式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Eric_v3.1",
+      "name": "Eric",
+      "aliases": [],
+      "language": "英式男声",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Luca_v3.1",
+      "name": "Luca",
+      "aliases": [],
+      "language": "英式男声",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Abby_v3.1",
+      "name": "Abby",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Annie_v3.1",
+      "name": "Annie",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Ava_v3.1",
+      "name": "Ava",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Beth_v3.1",
+      "name": "Beth",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Betty_v3.1",
+      "name": "Betty",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Cally_v3.1",
+      "name": "Cally",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Cindy_v3.1",
+      "name": "Cindy",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Donna_v3.1",
+      "name": "Donna",
+      "aliases": [],
+      "language": "美式女声",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Andy_v3.1",
+      "name": "Andy",
+      "aliases": [],
+      "language": "美式男声",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "Brian_v3.1",
+      "name": "Brian",
+      "aliases": [],
+      "language": "美式男声",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "David_v3.1",
+      "name": "David",
+      "aliases": [],
+      "language": "美式男声",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanyuanfei_v3.1",
+      "name": "龙安元妃_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "高傲妃子音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longjielidou_v3.1",
+      "name": "龙杰力豆_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "儿童陪伴"
+      ],
+      "capabilities": "天真男童音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanlingxi_v3.1",
+      "name": "龙安灵希_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴（精品中文）"
+      ],
+      "capabilities": "可爱甜美音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longhuohuo_v3.1",
+      "name": "龙火火_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "角色音"
+      ],
+      "capabilities": "顽皮少年音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longyingtao_v3.1",
+      "name": "龙应桃_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "客服"
+      ],
+      "capabilities": "温柔淡定女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanya_v3.1",
+      "name": "龙安雅_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "高雅气质女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longwan_v3.1",
+      "name": "龙婉_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "细腻柔声女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longxing_v3.1",
+      "name": "龙星_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "温婉邻家女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longhua_v3.1",
+      "name": "龙华_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "元气甜美女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longhan_v3.1",
+      "name": "龙寒_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "温暖痴情男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanzhi_v3.1",
+      "name": "龙安智_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "睿智轻熟男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longzhe_v3.1",
+      "name": "龙哲_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴"
+      ],
+      "capabilities": "呆板大暖男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanyang_v3.1",
+      "name": "龙安洋_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "社交陪伴（标杆音色）"
+      ],
+      "capabilities": "阳光大男孩 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "libai_v3.1",
+      "name": "李白_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "诗词朗诵"
+      ],
+      "capabilities": "古代诗仙男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longling_v3.1",
+      "name": "龙铃_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "童声"
+      ],
+      "capabilities": "稚气呆板女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longniuniu_v3.1",
+      "name": "龙牛牛_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "消费电子-儿童有声书"
+      ],
+      "capabilities": "阳光男童声 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longshanshan_v3.1",
+      "name": "龙闪闪_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "消费电子-儿童有声书"
+      ],
+      "capabilities": "戏剧化童声 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longpaopao_v3.1",
+      "name": "龙泡泡_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "消费电子-儿童陪伴"
+      ],
+      "capabilities": "飞天泡泡音 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "loongstella_v3.1",
+      "name": "loongstella_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "新闻播报"
+      ],
+      "capabilities": "飒爽利落女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longyuan_v3.1",
+      "name": "龙媛_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书"
+      ],
+      "capabilities": "温暖治愈女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longmiao_v3.1",
+      "name": "龙妙_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "有声书"
+      ],
+      "capabilities": "抑扬顿挫女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longsanshu_v3.1",
+      "name": "龙三叔_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "有声书"
+      ],
+      "capabilities": "沉稳质感男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanli_v3.1",
+      "name": "龙安莉_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "利落从容女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanwen_v3.1",
+      "name": "龙安温_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "优雅知性女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanlang_v3.1",
+      "name": "龙安朗_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "清爽利落男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longxiaoxia_v3.1",
+      "name": "龙小夏_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "女",
+      "scenes": [
+        "语音助手"
+      ],
+      "capabilities": "沉稳权威女 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "longanchong_v3.1",
+      "name": "龙安冲_v3.1",
+      "aliases": [],
+      "language": "",
+      "gender": "男",
+      "scenes": [
+        "直播带货"
+      ],
+      "capabilities": "激情推销男 SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zora_bg",
+      "name": "Zora",
+      "aliases": [],
+      "language": "保加利亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-linde_nl",
+      "name": "Linde",
+      "aliases": [],
+      "language": "荷兰语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-hajnal_hu",
+      "name": "Hajnal",
+      "aliases": [],
+      "language": "匈牙利语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-senin_ro",
+      "name": "Senin",
+      "aliases": [],
+      "language": "罗马尼亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-birk_da",
+      "name": "Birk",
+      "aliases": [],
+      "language": "丹麦语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-lipa_hr",
+      "name": "Lipa",
+      "aliases": [],
+      "language": "克罗地亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-avgi_el",
+      "name": "Avgi",
+      "aliases": [],
+      "language": "希腊语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-jitrenka_cs",
+      "name": "Jitrenka",
+      "aliases": [],
+      "language": "捷克语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-solglimt_nn",
+      "name": "Solglimt",
+      "aliases": [],
+      "language": "挪威语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-glimma_sv",
+      "name": "Glimma",
+      "aliases": [],
+      "language": "瑞典语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-svar_hi",
+      "name": "Svar",
+      "aliases": [],
+      "language": "印地语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-iskra_sk",
+      "name": "Iskra",
+      "aliases": [],
+      "language": "斯洛伐克语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-aava_fi",
+      "name": "Aava",
+      "aliases": [],
+      "language": "芬兰语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-sahar_ur",
+      "name": "Sahar",
+      "aliases": [],
+      "language": "乌尔都语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-jasna_sr",
+      "name": "Jasna",
+      "aliases": [],
+      "language": "塞尔维亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-brisa_es_mx",
+      "name": "Brisa",
+      "aliases": [],
+      "language": "墨西哥西班牙语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-ausra_lt",
+      "name": "Ausra",
+      "aliases": [],
+      "language": "立陶宛语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-rasa_lv",
+      "name": "Rasa",
+      "aliases": [],
+      "language": "拉脱维亚语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-deniz_tr",
+      "name": "Deniz",
+      "aliases": [],
+      "language": "土耳其语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-ava_fa",
+      "name": "Ava",
+      "aliases": [],
+      "language": "波斯语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-or_he",
+      "name": "Or",
+      "aliases": [],
+      "language": "希伯来语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-ayalguu_mn",
+      "name": "Ayalguu",
+      "aliases": [],
+      "language": "蒙古语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zarja_sl",
+      "name": "Zarja",
+      "aliases": [],
+      "language": "斯洛文尼亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-ishiq_az",
+      "name": "Ishiq",
+      "aliases": [],
+      "language": "阿塞拜疆语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zorza_pl",
+      "name": "Zorza",
+      "aliases": [],
+      "language": "波兰语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-alba_ca",
+      "name": "Alba",
+      "aliases": [],
+      "language": "加泰罗尼亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-romduol_km",
+      "name": "Romduol",
+      "aliases": [],
+      "language": "高棉语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-aurora_pt_br",
+      "name": "Aurora",
+      "aliases": [],
+      "language": "巴西葡萄牙语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-dao_lo",
+      "name": "Dao",
+      "aliases": [],
+      "language": "老挝语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-tsiskari_ka",
+      "name": "Tsiskari",
+      "aliases": [],
+      "language": "格鲁吉亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-lente_af",
+      "name": "Lente",
+      "aliases": [],
+      "language": "南非荷兰语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-kiran_ne",
+      "name": "Kiran",
+      "aliases": [],
+      "language": "尼泊尔语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zorka_be",
+      "name": "Zorka",
+      "aliases": [],
+      "language": "白俄罗斯语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-nilaav_ml",
+      "name": "Nilaav",
+      "aliases": [],
+      "language": "马拉雅拉姆语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-staer_lb",
+      "name": "Staer",
+      "aliases": [],
+      "language": "卢森堡语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-drita_sq",
+      "name": "Drita",
+      "aliases": [],
+      "language": "阿尔巴尼亚语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-nila_ta",
+      "name": "Nila",
+      "aliases": [],
+      "language": "泰米尔语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-aruna_si",
+      "name": "Aruna",
+      "aliases": [],
+      "language": "僧伽罗语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-vennela_te",
+      "name": "Vennela",
+      "aliases": [],
+      "language": "泰卢固语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-sade_et",
+      "name": "Sade",
+      "aliases": [],
+      "language": "爱沙尼亚语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-bituon_ceb",
+      "name": "Bituon",
+      "aliases": [],
+      "language": "宿务语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-vedrina_bs",
+      "name": "Vedrina",
+      "aliases": [],
+      "language": "波斯尼亚语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-layaung_my",
+      "name": "LaYaung",
+      "aliases": [],
+      "language": "缅甸语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-luys_hy",
+      "name": "Luys",
+      "aliases": [],
+      "language": "亚美尼亚语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-lumen_la",
+      "name": "Lumen",
+      "aliases": [],
+      "language": "拉丁语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-birta_is",
+      "name": "Birta",
+      "aliases": [],
+      "language": "冰岛语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zerniq_mt",
+      "name": "Zerniq",
+      "aliases": [],
+      "language": "马耳他语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-nuru_sw",
+      "name": "Nuru",
+      "aliases": [],
+      "language": "斯瓦希里语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-arai_kk",
+      "name": "Arai",
+      "aliases": [],
+      "language": "哈萨克语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zetwal_crs",
+      "name": "Zetwal",
+      "aliases": [],
+      "language": "塞舌尔克里奥尔语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-zoria_uk",
+      "name": "Zoria",
+      "aliases": [],
+      "language": "乌克兰语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-nagi_ja",
+      "name": "Nagi",
+      "aliases": [],
+      "language": "日语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-haneul_ko",
+      "name": "Haneul",
+      "aliases": [],
+      "language": "韩语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-aube_fr",
+      "name": "Aube",
+      "aliases": [],
+      "language": "法语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-lerche_de",
+      "name": "Lerche",
+      "aliases": [],
+      "language": "德语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-veter_ru",
+      "name": "Veter",
+      "aliases": [],
+      "language": "俄语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-rugiada_it",
+      "name": "Rugiada",
+      "aliases": [],
+      "language": "意大利语",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-albor_es",
+      "name": "Albor",
+      "aliases": [],
+      "language": "西班牙语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-farol_pt",
+      "name": "Farol",
+      "aliases": [],
+      "language": "葡萄牙语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-naseem_ar",
+      "name": "Naseem",
+      "aliases": [],
+      "language": "阿拉伯语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-embun_id",
+      "name": "Embun",
+      "aliases": [],
+      "language": "印尼语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-may_vi",
+      "name": "May",
+      "aliases": [],
+      "language": "越南语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-bayu_ms",
+      "name": "Bayu",
+      "aliases": [],
+      "language": "马来语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-sailom_th",
+      "name": "Sailom",
+      "aliases": [],
+      "language": "泰语",
+      "gender": "男",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    },
+    {
+      "id": "qwen-audio-3.1-tts-flash-hiraya_tl",
+      "name": "Hiraya",
+      "aliases": [],
+      "language": "菲律宾语（他加禄语）",
+      "gender": "女",
+      "scenes": [
+        "系统音色"
+      ],
+      "capabilities": " SSML: 支持指令控制: 支持时间戳: 支持",
+      "instructionSupported": true
+    }
+  ],
+  "controls": {
+    "emotion": [],
+    "delivery": [],
+    "rhythm": [],
+    "pitch": [],
+    "volume": [],
+    "vocal": []
+  }
+}

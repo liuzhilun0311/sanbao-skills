@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-skill-project-linker(项目技能链接管理)"
+  short_description: "将项目 Skill 链接到智能体入口，备份旧副本并验证唯一维护源"
+  default_prompt: "使用 $sanbao-skill-project-linker 盘点指定项目的 Skill，并按我的要求统一为链接到项目源目录的安装方式。"

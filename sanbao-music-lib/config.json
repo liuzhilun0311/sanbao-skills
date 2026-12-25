@@ -1,0 +1,11 @@
+{
+  "default_library": "all",
+  "libraries": {
+    "bgm": {
+      "root": "F:/media/bgm"
+    },
+    "music": {
+      "root": "F:/media/music"
+    }
+  }
+}

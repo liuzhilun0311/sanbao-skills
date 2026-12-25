@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音色试听库</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#182327;background:#f4f6f5;letter-spacing:0}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;letter-spacing:0}button,select,input[type=range]{cursor:pointer}
+header{background:#fff;border-bottom:1px solid #dbe1df;padding:22px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:650;margin:0}header span{font-size:13px;color:#60706c;margin-left:auto}
+nav{display:flex;gap:6px;background:#fff;padding:0 32px;border-bottom:1px solid #dbe1df}
+nav button{border:0;background:none;padding:16px 22px;border-bottom:3px solid transparent;color:#64736e;font-weight:600}
+nav button[aria-selected=true]{border-color:#137d61;color:#10674f}
+main{max-width:1400px;margin:auto;padding:26px 32px;display:grid;grid-template-columns:minmax(310px,430px) minmax(0,1fr);gap:36px}
+h2{font-size:17px;margin:0 0 18px}label{display:block;font-size:13px;color:#455851;margin:0 0 7px}
+input:not([type=range]):not([type=radio]),select,textarea{width:100%;border:1px solid #cad5d0;border-radius:5px;background:#fff;color:#182327;padding:10px 11px;min-height:42px}
+textarea{resize:vertical;line-height:1.7}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #137d61;outline-offset:2px}
+.field{margin-bottom:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.speed{display:grid;grid-template-columns:1fr 90px;gap:16px;align-items:center}
+.meta{font-size:12px;color:#64736e;line-height:1.7;overflow-wrap:anywhere;margin-top:8px}.state{padding:8px 0;font-size:13px;color:#60706c;min-height:38px}
+.good{color:#117151}.error{color:#b23838}.muted{color:#66756f}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.primary{background:#137d61;color:white;border:1px solid #137d61;padding:11px 22px;border-radius:5px;font-weight:600;min-width:140px}
+button:disabled{cursor:wait;opacity:.55}.smallbtn{background:#fff;border:1px solid #ccd6d1;padding:7px 12px;border-radius:4px;font-size:13px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.toolbar h2{margin:0 auto 0 0}.toolbar input{max-width:300px}
+#results{height:clamp(280px,calc(100dvh - 320px),720px);overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior-y:contain;padding-right:8px}
+#results:focus-visible{outline:2px solid #137d61;outline-offset:4px}
+.result{border-bottom:1px solid #dbe1df;padding:20px 0}.result:first-child{padding-top:0}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.result-top>strong{min-width:0;overflow-wrap:anywhere}
+.result strong{font-size:15px}.result p{font-size:14px;line-height:1.75;margin:11px 0;color:#33463e;overflow-wrap:anywhere;white-space:pre-wrap}.result audio{width:100%;height:42px}
+.record-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}.record-tools .meta{margin:0 6px 0 0}.record-icon{width:30px;height:30px;display:inline-grid;place-items:center;border:1px solid #ccd6d1;border-radius:4px;background:#fff;color:#455851;font-size:19px;line-height:1;padding:0}.record-icon:hover:not(:disabled){background:#e8f1ed;color:#137d61}.record-icon.remove:hover:not(:disabled){background:#fbeceb;color:#b23838}.record-icon:disabled{cursor:default;opacity:.35}
+.result a{font-size:13px;color:#137d61;text-decoration:none}.result-links{display:flex;gap:15px;align-items:center;margin-top:9px}
+.parameters{margin-top:12px;font-size:13px}.parameters summary{cursor:pointer;color:#137d61;width:fit-content;padding:5px 0}.parameters summary:focus-visible{outline:2px solid #137d61;outline-offset:2px}
+.parameters dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:9px 12px;margin:10px 0 0;line-height:1.7}.parameters dt{color:#64736e}.parameters dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.empty{padding:45px 0;color:#718079;font-size:14px;border-top:1px solid #dbe1df}
+.count{font-size:12px;font-variant-numeric:tabular-nums;float:right;color:#718079}
+fieldset{padding:0;border:0;display:flex;gap:16px;margin:8px 0 0}fieldset label{display:flex;align-items:center;gap:5px}
+.model-options{margin:18px 0;border-top:1px solid #dbe1df;padding-top:14px}.model-options summary{cursor:pointer;font-size:14px;color:#137d61;margin-bottom:14px}.model-options .wide{grid-column:1/-1}.checkfield label{display:flex;align-items:center;gap:9px;min-height:42px}.checkfield input{width:17px!important;height:17px;min-height:0!important}.request-json{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;margin:0;max-height:360px;overflow:auto;background:#fff;padding:12px;border:1px solid #dbe1df}
+[hidden]{display:none!important}.notice{margin-bottom:18px;font-size:13px;color:#986323;line-height:1.7}.sectionline{border-top:1px solid #dbe1df;margin:24px 0}
+@media(max-width:800px){header{padding:18px 20px}header span{margin-left:0;width:100%}nav{padding:0 12px}main{grid-template-columns:1fr;padding:22px 20px;gap:30px}.toolbar input{max-width:none;flex:1}.pair{gap:12px}nav button{padding:14px 18px}h1{font-size:22px}}
+@media(max-width:800px){#results{height:clamp(280px,60dvh,560px)}}
+@media(prefers-reduced-motion:no-preference){.primary:hover{background:#09684e}}
+</style>
+</head>
+<body>
+<header><h1>音色试听库</h1><span id="subtitle">Voice Library</span></header>
+<nav id="platforms" role="tablist" aria-label="语音平台"></nav>
+<main>
+<section id="composer" role="tabpanel" aria-label="试听参数">
+<h2 id="platform-heading">声音组合</h2>
+<div id="account" class="notice"></div>
+<form id="form">
+<div class="field"><label for="voice-search">查找音色</label><input id="voice-search" type="search" placeholder="名称、语言、场景" autocomplete="off"></div>
+<div class="field"><label for="voice">音色 <span class="count" id="voice-count"></span></label><select id="voice" required></select><div id="voice-meta" class="meta"></div></div>
+<div class="pair" id="controls"></div>
+<div class="field"><label for="speed">语速</label><div class="speed"><input id="speed" type="range" min=".5" max="2" step=".05" value="1"><input aria-label="语速倍数" id="speed-number" type="number" min=".5" max="2" step=".05" value="1"></div></div>
+<div class="field"><label for="instructions">情绪与表达指令</label><textarea id="instructions" rows="2" maxlength="1000"></textarea></div>
+<details class="model-options"><summary>模型参数 · 发送至平台</summary><div class="pair" id="model-fields"></div><div class="meta" id="model-unavailable"></div></details>
+<div class="field"><label for="input-mode">输入格式</label><select id="input-mode"><option value="text">普通文本</option><option value="ssml">SSML</option></select></div>
+<div class="field"><label for="text-preset">文案类型</label><select id="text-preset"></select></div>
+<div class="field"><label for="text">试听文案 <span class="count" id="text-count"></span></label><textarea id="text" rows="3" maxlength="150" required></textarea></div>
+<div class="pair"><div class="field"><label for="take">缓存版本（本地）</label><input id="take" type="number" min="1" max="9999" value="1" required></div>
+<div class="field" id="vocal-position-field"><label>独立人声位置</label><fieldset aria-label="独立人声位置"><label><input type="radio" name="position" value="start">句首</label><label><input type="radio" name="position" value="end" checked>句尾</label></fieldset></div></div>
+<details class="model-options"><summary>本地处理</summary><div class="field"><label for="pause-after">本地追加尾部静音（秒）</label><input id="pause-after" type="number" min="0" max="60" step="0.1" value="0" required></div></details>
+<details class="model-options"><summary>实际请求参数</summary><pre class="request-json" id="request-view">等待参数检查</pre></details>
+<div class="actions"><button class="primary" id="generate" type="submit">生成并试听</button><span id="cache-state" class="meta" aria-live="polite"></span></div>
+<div id="status" class="state" role="status" aria-live="polite"></div>
+</form>
+</section>
+<section aria-label="已保存的试听">
+<div class="toolbar"><h2>试听记录 <span id="sample-count" class="muted"></span></h2><button type="button" class="smallbtn" id="refresh" title="刷新试听记录">刷新</button></div>
+<div class="field"><label for="sample-search">筛选记录</label><input id="sample-search" type="search" placeholder="音色、文案、情绪"></div>
+<div id="results" role="region" aria-label="试听记录列表" tabindex="0"></div>
+</section>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>

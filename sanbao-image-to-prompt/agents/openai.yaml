@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-image-to-prompt(图片提示词反推)"
+  short_description: "从参考图片提炼可复用画风提示词、完整样板和风格卡片，按需衔接 sanbao-image-gen 出图"
+  default_prompt: "使用 $sanbao-image-to-prompt 分析这张图片，提取画风并给我可替换内容的完整提示词样板。"

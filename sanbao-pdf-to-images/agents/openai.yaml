@@ -1,0 +1,4 @@
+interface:
+  display_name: "sanbao-pdf-to-images(PDF转图片)"
+  short_description: "自动识别 PDF 原图像素并选择清晰度，批量导出编号图片，支持质量报告和水印"
+  default_prompt: "使用 $sanbao-pdf-to-images 自动识别清晰度并保留原文件细节，按页导出编号图片和质量报告；需要水印时确认文字。"

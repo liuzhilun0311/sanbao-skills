@@ -1,0 +1,40 @@
+# Local secrets and runtime configuration (templates are public)
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+scripts/.env
+config/.env
+config/.env.*
+!config/.env.example
+config/extend.md
+.env
+.env.*
+!.env.example
+
+# Generated image outputs
+image_output/
+scripts/image_output/
+image2_output/
+scripts/image2_output/
+gpt-image2_*.json
+gpt-image2_*.png
+gpt-image2_*.jpg
+gpt-image2_*.webp
+gpt-image2_*.jpeg
+gpt-image2_*.gif
+output/
+tmp/
+dist/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Dependency and runtime noise
+node_modules/
+*.log
+__pycache__/
+*.pyc
+.venv/

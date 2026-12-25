@@ -1,0 +1,3 @@
+interface:
+  display_name: "sanbao-github-trending-guide(GitHub热门项目导览)"
+  short_description: "默认调查最近一周，按总星数降序并追加导览报告"
