@@ -2,7 +2,7 @@
 
 Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频处理、本地曲库、资料整理，以及项目和技能解读。
 
-仓库目前包含 **16 个独立技能**，统一使用 `sanbao-` 前缀。可以按需安装单个技能；每个目录中的 `SKILL.md` 是该技能的使用入口，`scripts/`、`references/`、`assets/` 等是配套资源。
+仓库目前包含 **17 个独立技能**，统一使用 `sanbao-` 前缀。可以按需安装单个技能；每个目录中的 `SKILL.md` 是该技能的使用入口，`scripts/`、`references/`、`assets/` 等是配套资源。
 
 ## 技能一览
 
@@ -19,13 +19,14 @@ Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频�
 | [sanbao-pdf-to-images](sanbao-pdf-to-images/SKILL.md) | 将 PDF 按页导出为编号图片，自动分析清晰度并生成质量报告，可选文字水印 | 批量把讲义 PDF 转成 PNG 图片 |
 | [sanbao-poster-gen](sanbao-poster-gen/SKILL.md) | 将标题、价格、日期、Logo、二维码等排成竖版中文海报或社交封面 | 制作课程招生海报、小红书封面 |
 | [sanbao-project-explainer](sanbao-project-explainer/SKILL.md) | 只读解读软件项目与代码仓库的用途、接入方式、使用条件和首次任务步骤 | 判断一个开源项目是否适合自己，以及如何开始使用 |
+| [sanbao-project-skill-catalog](sanbao-project-skill-catalog/SKILL.md) | 展示指定本地项目或文件夹中的技能、用途和典型任务，默认查看当前工作目录 | 快速了解某个项目提供哪些技能，以及各技能适合处理什么任务 |
 | [sanbao-skill-explainer](sanbao-skill-explainer/SKILL.md) | 只读查看技能清单、启用状态和来源，详细解读指定技能 | 查看有哪些技能，或解释某个 SKILL.md 的能力与调用方法 |
 | [sanbao-skill-project-linker](sanbao-skill-project-linker/SKILL.md) | 将项目中的技能链接到智能体发现目录，管理副本替换、链接迁移和备份 | 以本仓库为唯一维护源，安装或更新本地技能入口 |
 | [sanbao-video-gen](sanbao-video-gen/SKILL.md) | 使用 Seedance、MiniMax 生成视频片段，查询与下载任务，管理 Seedance 素材 | 根据文字、图片或首尾帧生成短视频片段 |
 | [sanbao-watermark-gen](sanbao-watermark-gen/SKILL.md) | 给本地 PDF、HTML 和静态图片添加文字或 Logo 水印，支持预览和批处理 | 给一批课程资料添加统一水印 |
 | [sanbao-xuexi-ziliao-baozang](sanbao-xuexi-ziliao-baozang/SKILL.md) | 采集微信“学习资料大宝藏”指定模块的资料页、网盘链接和展示图，生成可点击 Excel | 按模块整理资料清单与全部展示图，不下载网盘内文件 |
 
-`sanbao-music-lib` 已合并原背景音乐库和歌曲库的检索能力。项目解读面向软件仓库；技能解读面向技能目录与清单；实际安装和迁移由技能链接管理负责。
+`sanbao-music-lib` 已合并原背景音乐库和歌曲库的检索能力。项目解读面向软件仓库；项目技能一览列出目标目录中的技能；技能解读面向已安装技能总览和指定技能的详细说明；实际安装和迁移由技能链接管理负责。
 
 ## 安装
 
