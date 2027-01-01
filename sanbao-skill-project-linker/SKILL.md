@@ -29,38 +29,49 @@ Windows 用目录联接（Junction）；macOS / Linux 用目录符号链接。
 - 选完整的 Skill 目录，保留 `references/`、`scripts/`、`assets/` 等相对资源。不要只链接 `SKILL.md`。
 - 项目中受版本控制的打包副本保持原样；统一安装入口不要求删除项目自己的分发文件。
 
+## 部署前判断适用客户端
+
+- 逐个读取所选技能源的 `SKILL.md`、客户端元数据及相关安装说明，确认它是通用技能还是客户端专用版本。根据明确的支持说明、工具依赖和路径约定判断，不仅凭目录名或存在 `SKILL.md` 就推定兼容所有客户端。
+- 用户指定的客户端优先；若与技能源明确要求冲突，先说明冲突，再选择有依据的对应版本或询问。未指定客户端时，专用技能只部署到对应客户端；通用技能结合当前使用场景和已确认的兼容性选择范围，依据不足时只选已确认适用的当前客户端，仍无法判断时再询问。
+- 客户端专用技能不经过共享 `.agents/skills` 入口，以免被其他宿主发现。例如 `codex-skill` 明确面向 Codex 时，使用 `--client codex`，让 `.codex/skills/<name>` 直接链接项目源。`.agents/skills` 仅用于已确认适合共享发现的技能。
+- 在部署计划中列明每项技能的适用客户端、判断依据和目标目录。每次预览及执行都显式传入 `--client`；适用范围不同的技能分批运行，不能因脚本共用客户端参数而扩大部署范围。
+- 本节是调用脚本前的判断规则；脚本本身不会自动识别客户端兼容性。纠正旧部署范围时，只在已有移除或迁移授权内备份并移除不适用入口。
+
 ## 展示计划，再按已有授权执行
 
 脚本在本 Skill 的 `scripts/link_skills.py`，将下方 `<脚本>` 换成它的绝对路径；路径参数都加引号。
 
 ```text
 python "<脚本>" scan "<项目根目录>"
-python "<脚本>" link "<含 SKILL.md 的目录>"
+python "<脚本>" link "<含 SKILL.md 的目录>" --client codex
 ```
 
-`link` 默认只输出计划，默认入口是当前用户的 `.agents/skills`、`.codex/skills`、`.claude/skills`。
-结构为：项目源 ← 共享入口 `.agents/skills/<name>` ← Codex / Claude 入口。
+`link` 默认只输出计划。脚本省略 `--client` 时会选择 `.agents/skills`、`.codex/skills`、`.claude/skills`，因此调用时必须按已判断的范围显式选择客户端。
+只选客户端时，入口直接链接项目源；确认适合共享且选择 `agents` 时，结构为：项目源 ← 共享入口 `.agents/skills/<name>` ← 所选客户端入口。
 它不会代替客户端刷新当前会话，也不保证其他未检查的客户端支持这个目录。
 
 用户已明确要求安装时，执行：
 
 ```text
-python "<脚本>" link "<技能源一>" "<技能源二>" --apply
+python "<脚本>" link "<Codex 专用技能源>" --client codex --apply
+# 仅在两个源均已确认适合共享、Codex 和 Claude 时使用：
+python "<脚本>" link "<通用技能源一>" "<通用技能源二>" --client agents --client codex --client claude --apply
 ```
 
 已有副本或不同链接会拒绝覆盖。用户已授权替换时加 `--replace`；移除用户明确指定的旧入口时加 `--retire <旧调用名称>`：
 
 ```text
-python "<脚本>" link "<官方技能源目录>" --replace --retire old-entry --apply
+python "<脚本>" link "<Codex 适用技能源目录>" --client codex --replace --retire old-entry --apply
 ```
 
 不要仅因存在冲突就推断用户同意替换；但用户已经明确要求统一、替换或迁移时，无需重复请求确认。
-需要缩小客户端范围时用 `--client agents --client codex` 等；`--home` 可指定另一用户目录，也用于隔离验证。
+`--client` 可重复传入以明确选择多个已确认适用的位置；`--home` 可指定另一用户目录，也用于隔离验证。它只控制客户端安装位置；备份位置使用独立的 `--backup-root <绝对路径>` 或 `SANBAO_SKILL_BACKUP_ROOT` 环境变量。
 只安装选定的技能，不自动安装项目内全部技能，不改 CLI、MCP、密钥或其他设置。
 
 ## 备份与验证
 
-- 旧入口移到 `<home>/.agents/skill-backups/` 下的独立批次；不递归删除链接或原目录，不触碰链接目标。`manifest.json` 记录源、入口、备份路径和每步结果。
+- 旧入口默认备份到 `E:/orca/backups/skill-links/` 下的独立批次，不再写入用户目录的 `.agents/skill-backups`。`--backup-root` 优先于 `SANBAO_SKILL_BACKUP_ROOT`，都要求绝对路径。`manifest.json` 记录源、入口、备份路径、备份方法和每步结果。
+- 同盘保留重命名备份；跨盘先复制实体文件并重建链接，校验原件和备份的目录结构、文件内容及链接目标一致后，才移除已经备份的旧入口。复制或校验失败时保留原件和已有备份；不会进入链接目标复制或删除其内容。只有用户明确授权的 `--apply` 会执行这些变更。
 - 先确认所有源有效、调用名称无冲突、源不会被入口替换影响，再写入。重复运行时，有效链接保持不变，不产生无用备份。
 - Windows 的来源和备份路径必须是已核实的绝对路径；只使用脚本的 Junction 操作或原生 PowerShell。不要通过拼接 shell 命令删除目录。
 - 脚本验证每个入口最终解析到选定源，并核对入口文件的直接本地 Markdown 引用。发现缺失引用时先修正维护源或明确报告阻塞，不修改安装副本掩盖问题。

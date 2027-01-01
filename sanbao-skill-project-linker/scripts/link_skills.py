@@ -3,11 +3,13 @@
 import argparse
 import base64
 from datetime import datetime, timezone
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -18,6 +20,7 @@ from urllib.parse import unquote
 CLIENTS = {"agents": ".agents", "codex": ".codex", "claude": ".claude"}
 SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "skill-backups"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+DEFAULT_BACKUP_ROOT = Path("E:/orca/backups/skill-links")
 
 
 def is_link(p):
@@ -109,7 +112,95 @@ def make_link(entry, target):
         raise RuntimeError(f"Junction creation exited {completed.returncode}: {detail}")
 
 
-def plan_links(sources, home, clients, replace, retire):
+def resolve_backup_root(value=None):
+    configured = value if value is not None else os.environ.get("SANBAO_SKILL_BACKUP_ROOT")
+    root = Path(configured).expanduser() if configured else DEFAULT_BACKUP_ROOT
+    if not root.is_absolute():
+        raise ValueError("Skill backup root must be an absolute path")
+    resolved = root.resolve()
+    if not configured and (resolved.drive.lower() != "e:" or
+                           not within(resolved, Path("E:/orca/backups").resolve())):
+        raise ValueError("Default Skill backups must stay under E:/orca/backups")
+    return resolved
+
+
+def copy_backup_entry(source, destination):
+    """Copy physical data and recreate links, without traversing link targets."""
+    if exists(destination):
+        raise FileExistsError(f"Backup entry already exists: {destination}")
+    info = source.lstat()
+    if is_link(source):
+        target = source.resolve()
+        if os.name == "nt" and not stat.S_ISLNK(info.st_mode):
+            if getattr(info, "st_reparse_tag", None) != stat.IO_REPARSE_TAG_MOUNT_POINT:
+                raise ValueError(f"Unsupported reparse point; original preserved: {source}")
+            make_link(destination, target)
+        else:
+            destination.symlink_to(target, target_is_directory=bool(
+                getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_DIRECTORY", 0)))
+    elif stat.S_ISDIR(info.st_mode):
+        destination.mkdir()
+        for child in source.iterdir():
+            copy_backup_entry(child, destination / child.name)
+        shutil.copystat(source, destination, follow_symlinks=False)
+    elif stat.S_ISREG(info.st_mode):
+        shutil.copy2(source, destination, follow_symlinks=False)
+    else:
+        raise ValueError(f"Unsupported backup entry; original preserved: {source}")
+
+
+def backup_snapshot(entry):
+    if is_link(entry):
+        return ("link", str(entry.resolve()))
+    info = entry.lstat()
+    if stat.S_ISDIR(info.st_mode):
+        return ("directory", {child.name: backup_snapshot(child) for child in entry.iterdir()})
+    if stat.S_ISREG(info.st_mode):
+        with entry.open("rb") as stream:
+            return ("file", info.st_size, hashlib.file_digest(stream, "sha256").hexdigest())
+    raise ValueError(f"Unsupported backup entry; original preserved: {entry}")
+
+
+def remove_backed_up_entry(entry):
+    """Remove only a verified source tree; never descend into reparse points."""
+    info = entry.lstat()
+    if is_link(entry):
+        if os.name == "nt" and info.st_file_attributes & stat.FILE_ATTRIBUTE_DIRECTORY:
+            entry.rmdir()
+        else:
+            entry.unlink()
+    elif stat.S_ISDIR(info.st_mode):
+        for child in entry.iterdir():
+            remove_backed_up_entry(child)
+        entry.rmdir()
+    elif stat.S_ISREG(info.st_mode):
+        if getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_READONLY", 0):
+            entry.chmod(info.st_mode | stat.S_IWRITE)
+        entry.unlink()
+    else:
+        raise ValueError(f"Unsupported source entry; backup retained: {entry}")
+
+
+def move_to_backup(entry, stored):
+    if exists(stored):
+        raise FileExistsError(f"Backup entry already exists: {stored}")
+    if not is_link(entry) and within(stored.resolve(), entry.resolve()):
+        raise ValueError(f"Backup cannot be inside its source: {stored}")
+    try:
+        entry.rename(stored)
+        return "rename"
+    except OSError as error:
+        if error.errno != errno.EXDEV and getattr(error, "winerror", None) != 17:
+            raise
+    before = backup_snapshot(entry)
+    copy_backup_entry(entry, stored)
+    if backup_snapshot(entry) != before or backup_snapshot(stored) != before:
+        raise RuntimeError(f"Cross-volume backup verification failed; original preserved: {entry}")
+    remove_backed_up_entry(entry)
+    return "copy-verify-remove-entry"
+
+
+def plan_links(sources, home, clients, replace, retire, backup_root=None):
     home = Path(home).expanduser().resolve()
     selected = set(clients or CLIENTS)
     if not selected:
@@ -149,7 +240,8 @@ def plan_links(sources, home, clients, replace, retire):
             target = home / ".agents" / "skills" / name if "agents" in selected and client != "agents" else source
             actions.append({"operation": "link", "client": client, "entry": str(entry),
                             "target": str(target), "source": str(source), "state": state})
-    return {"home": str(home), "sources": checks, "actions": actions}
+    return {"home": str(home), "backup_root": str(resolve_backup_root(backup_root)),
+            "sources": checks, "actions": actions}
 
 
 def apply_plan(plan):
@@ -157,7 +249,11 @@ def apply_plan(plan):
     if not active:
         return {"status": "unchanged", "plan": plan}
     batch = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
-    backup = Path(plan["home"]) / ".agents" / "skill-backups" / ("sanbao-skill-project-linker-" + batch)
+    backup = resolve_backup_root(plan.get("backup_root")) / ("sanbao-skill-project-linker-" + batch)
+    for action in active:
+        entry = Path(action["entry"])
+        if exists(entry) and not is_link(entry) and within(backup, entry.resolve()):
+            raise ValueError(f"Backup cannot be inside an entry being replaced: {entry}")
     backup.mkdir(parents=True, exist_ok=False)
     manifest = {"status": "in_progress", "plan": plan, "steps": []}
     journal = backup / "manifest.json"
@@ -182,7 +278,7 @@ def apply_plan(plan):
                     raise RuntimeError(f"Invalid entry: {entry}")
                 if stored.parent.resolve() != backup.resolve():
                     raise RuntimeError(f"Backup outside selected directory: {stored}")
-                entry.rename(stored)
+                step["backup_method"] = move_to_backup(entry, stored)
                 step["status"] = "backed_up"
                 save()
             if action["operation"] == "link":
@@ -218,6 +314,7 @@ def main(argv=None):
     link = commands.add_parser("link", help="Plan links; mutate only with --apply")
     link.add_argument("sources", nargs="+")
     link.add_argument("--home", default=str(Path.home()))
+    link.add_argument("--backup-root", help="Absolute backup directory (or SANBAO_SKILL_BACKUP_ROOT); default: E:/orca/backups/skill-links")
     link.add_argument("--client", action="append", choices=tuple(CLIENTS))
     link.add_argument("--replace", action="store_true")
     link.add_argument("--retire", action="append", default=[])
@@ -228,7 +325,8 @@ def main(argv=None):
             result = scan(args.roots)
             code = 1 if result["errors"] else 0
         else:
-            plan = plan_links(args.sources, args.home, args.client, args.replace, args.retire)
+            plan = plan_links(args.sources, args.home, args.client, args.replace, args.retire,
+                              backup_root=args.backup_root)
             result = apply_plan(plan) if args.apply else {"status": "planned", "plan": plan}
             code = 0
         print(json.dumps(result, ensure_ascii=False, indent=2))
