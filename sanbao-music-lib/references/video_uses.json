@@ -1,13 +1,7 @@
 {
   "libraries": {
     "bgm": {
-      "basis": "参考本地 OpenMontage 的视频类型与本曲库公开介绍；用于跨项目选曲，不是 OpenMontage 官方分类或逐首试听结论。",
-      "references": [
-        "F:/projects/origin/OpenMontage/README_zh-CN.md",
-        "F:/projects/origin/OpenMontage/PROMPT_GALLERY.md",
-        "F:/projects/origin/OpenMontage/skills/creative/music-gen-usage.md",
-        "F:/projects/origin/OpenMontage/docs/bgm-montage-lite.md"
-      ],
+      "basis": "通用视频用途参考；分类仅辅助检索，不代表单曲已试听、实际适配或可用授权。",
       "uses": [
         {
           "key": "explainer",

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawn } from "node:child_process";
 import { directoryFor, fileUrl, safeSegment } from "./lib/paths.mjs";
 
 export async function publishUpdate(temp, output) {
@@ -26,18 +26,13 @@ function parseArgs(argv) {
     const key = argv[index];
     if (key === "--replace") args.replace = true;
     else {
-      if (!["--input", "--output-root", "--output", "--node-modules", "--preview-dir"].includes(key)) throw new Error(`Unknown option: ${key}`);
+      if (!["--input", "--output-root", "--output", "--preview-dir", "--python"].includes(key)) throw new Error(`Unknown option: ${key}`);
       if (!argv[index + 1] || argv[index + 1].startsWith("--")) throw new Error(`Missing value: ${key}`);
       args[key.slice(2)] = argv[++index];
     }
   }
-  if (!args.input || !args["output-root"] || !args["node-modules"]) throw new Error("Required: --input FILE --output-root DIRECTORY --node-modules DIRECTORY");
+  if (!args.input || !args["output-root"]) throw new Error("Required: --input FILE --output-root DIRECTORY");
   return args;
-}
-
-async function loadLibrary(nodeModules) {
-  const resolver = createRequire(path.join(path.resolve(nodeModules), "..", "artifact-resolver.cjs"));
-  return import(pathToFileURL(resolver.resolve("@oai/artifact-tool")).href);
 }
 
 function httpUrl(value, label) {
@@ -50,10 +45,6 @@ function panUrl(value) {
   const url = new URL(value);
   if (url.protocol !== "https:" || url.hostname !== "pan.baidu.com" || !url.pathname.startsWith("/s/")) throw new Error("Expected a real Baidu share URL");
   return url.href;
-}
-
-function formula(target, label) {
-  return `=HYPERLINK("${target.replaceAll('"', '""')}","${label.replaceAll('"', '""')}")`;
 }
 
 function matrixFromRecord(data, row, root, registry) {
@@ -70,25 +61,63 @@ function rowKey(row) {
   return JSON.stringify([row[7], row[5], row[6]]);
 }
 
-async function readExisting(SpreadsheetFile, FileBlob, output) {
-  const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(output));
-  const sheet = workbook.worksheets.getItem("下载清单");
-  const values = sheet.getUsedRange().values;
-  if (JSON.stringify(values[0]) !== JSON.stringify(headers)) throw new Error("Existing workbook does not use the required nine columns");
-  return values.slice(1).filter((row) => row.some((value) => value !== null && value !== ""));
+export function portableWorkbook(request, python) {
+  return new Promise((resolve, reject) => {
+    const command = python || process.env.SANBAO_PYTHON || (process.platform === "win32" ? "python" : "python3");
+    const child = spawn(command, [fileURLToPath(new URL("./workbook.py", import.meta.url))], {stdio: ["pipe", "pipe", "pipe"]});
+    let output = "", errors = "";
+    child.stdout.setEncoding("utf8").on("data", value => { output += value; });
+    child.stderr.setEncoding("utf8").on("data", value => { errors += value; });
+    child.on("error", reject);
+    child.stdin.on("error", reject);
+    child.on("close", code => {
+      if (code) return reject(new Error(`Workbook adapter failed; requires Python and openpyxl: ${errors.trim()}`));
+      try { resolve(JSON.parse(output)); } catch (error) { reject(error); }
+    });
+    child.stdin.end(JSON.stringify(request));
+  });
 }
 
-function styleSheet(sheet, columns, rows, widths, tableName) {
-  const range = sheet.getRangeByIndexes(0, 0, rows + 1, columns);
-  range.format.font = { name: "Arial", size: 11 };
-  range.format.wrapText = true;
-  range.format.verticalAlignment = "center";
-  sheet.getRangeByIndexes(0, 0, 1, columns).format = { fill: "#355744", font: { name: "Arial", size: 11, bold: true, color: "#FFFFFF" }, horizontalAlignment: "center", verticalAlignment: "center", rowHeight: 38, wrapText: true };
-  if (rows) sheet.getRangeByIndexes(1, 0, rows, columns).format.rowHeight = 82;
-  widths.forEach((width, index) => sheet.getRangeByIndexes(0, index, rows + 1, 1).format.columnWidth = width);
-  sheet.tables.add(`A1:${columns === 9 ? "I" : "D"}${rows + 1}`, true, tableName);
-  sheet.freezePanes.freezeRows(1);
-  sheet.showGridLines = false;
+async function exportPortable(options, data, root, output) {
+  const registry = new Map(), unique = new Map();
+  let exists = false;
+  try { await fs.access(output); exists = true; } catch {}
+  if (exists && !options.replace) throw new Error("Output exists; merge verified records first, then use --replace");
+  if (exists) {
+    const saved = await portableWorkbook({action: "read", path: output}, options.python);
+    if (JSON.stringify(saved.values[0]) !== JSON.stringify(headers)) throw new Error("Existing workbook does not use the required nine columns");
+    for (const row of saved.values.slice(1)) if (row.some(value => value !== "")) unique.set(rowKey(row), row);
+  }
+  for (const row of data.rows) {
+    const matrix = matrixFromRecord(data, row, root, registry);
+    unique.set(rowKey(matrix), matrix);
+  }
+  const rows = [...unique.values()];
+  if (!rows.length) throw new Error("No verified download rows");
+  const coverage = (data.coverage ?? []).map(item => {
+    if (!Array.isArray(item.path) || item.path[0] !== data.module || typeof item.state !== "string") throw new Error("Invalid coverage row");
+    return [data.module, item.path.slice(1).join(" / "), directoryFor(root, item.path, registry), item.state];
+  });
+  const sheets = [{name: "下载清单", table: "DownloadLinks", values: [headers, ...rows],
+    widths: [14, 18, 18, 28, 52, 58, 58, 62, 66], links: rows.flatMap((row, index) =>
+      [row[5], row[6], fileUrl(row[7]), fileUrl(row[8])].map((target, offset) => ({row: index + 2, col: offset + 6, target})))}];
+  if (coverage.length) sheets.push({name: "采集范围", table: "CollectionScope",
+    values: [["模块", "目录", "完整目录路径", "采集状态"], ...coverage], widths: [14, 38, 70, 40],
+    links: coverage.map((row, index) => ({row: index + 2, col: 3, target: fileUrl(row[2])}))});
+  const directories = new Set([...rows.flatMap(row => [row[7], row[8]]), ...coverage.map(row => row[2])]);
+  for (const directory of directories) await fs.mkdir(directory, {recursive: true});
+  const temp = path.join(root, `.${path.basename(output)}.${process.pid}.tmp.xlsx`);
+  let actualOutput = output, result;
+  try {
+    result = await portableWorkbook({action: "write", output: temp, sheets, preview_dir: options.previewDir}, options.python);
+    try { await fs.rename(temp, output); }
+    catch (error) {
+      if (!["EPERM", "EBUSY", "EEXIST"].includes(error.code)) throw error;
+      actualOutput = await publishUpdate(temp, output);
+    }
+  } finally { await fs.rm(temp, {force: true}); }
+  return {output: actualOutput, records: rows.length, hyperlinks: rows.length * 4,
+    directories: directories.size, verified: result.verified, previews: result.previews};
 }
 
 export async function exportWorkbook(options) {
@@ -99,91 +128,12 @@ export async function exportWorkbook(options) {
   const output = path.resolve(options.output ?? path.join(root, `${safeSegment(data.module)}.xlsx`));
   if (path.dirname(output) !== root) throw new Error("Workbook must be in output root");
   await fs.mkdir(root, { recursive: true });
-  const library = await loadLibrary(options.nodeModules);
-  const { Workbook, SpreadsheetFile, FileBlob } = library;
-  const registry = new Map();
-  const unique = new Map();
-  let exists = false;
-  try { await fs.access(output); exists = true; } catch {}
-  if (exists && !options.replace) throw new Error("Output exists; merge verified records first, then use --replace");
-  if (exists && options.replace) for (const row of await readExisting(SpreadsheetFile, FileBlob, output)) unique.set(rowKey(row), row);
-  for (const row of data.rows) {
-    const matrix = matrixFromRecord(data, row, root, registry);
-    unique.set(rowKey(matrix), matrix);
-  }
-  const rows = [...unique.values()];
-  if (!rows.length) throw new Error("No verified download rows");
-
-  const coverage = (data.coverage ?? []).map((item) => {
-    if (!Array.isArray(item.path) || item.path[0] !== data.module || typeof item.state !== "string") throw new Error("Invalid coverage row");
-    return [data.module, item.path.slice(1).join(" / "), directoryFor(root, item.path, registry), item.state];
-  });
-
-  const workbook = Workbook.create();
-  const sheet = workbook.worksheets.add("下载清单");
-  sheet.getRangeByIndexes(0, 0, rows.length + 1, 9).values = [headers, ...rows];
-  for (let index = 0; index < rows.length; index++) {
-    const targets = [rows[index][5], rows[index][6], fileUrl(rows[index][7]), fileUrl(rows[index][8])];
-    const labels = [rows[index][5], rows[index][6], rows[index][7], rows[index][8]];
-    for (let offset = 0; offset < 4; offset++) {
-      const cell = sheet.getRangeByIndexes(index + 1, offset + 5, 1, 1);
-      cell.formulas = [[formula(targets[offset], labels[offset])]];
-      cell.format.font.color = "#0563C1";
-    }
-  }
-  styleSheet(sheet, 9, rows.length, [14, 18, 18, 28, 52, 58, 58, 62, 66], "DownloadLinks");
-  if (coverage.length) {
-    const scope = workbook.worksheets.add("采集范围");
-    scope.getRangeByIndexes(0, 0, coverage.length + 1, 4).values = [["模块", "目录", "完整目录路径", "采集状态"], ...coverage];
-    for (let index = 0; index < coverage.length; index++) {
-      const cell = scope.getRangeByIndexes(index + 1, 2, 1, 1);
-      cell.formulas = [[formula(fileUrl(coverage[index][2]), coverage[index][2])]];
-      cell.format.font.color = "#0563C1";
-    }
-    styleSheet(scope, 4, coverage.length, [14, 38, 70, 40], "CollectionScope");
-  }
-  workbook.recalculate();
-  const errors = await workbook.inspect({ kind: "match", searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!", options: { useRegex: true, maxResults: 20 }, maxChars: 2000, summary: "formula error scan" });
-  if (!options.quiet) console.log(errors.ndjson);
-  if (errors.ndjson.includes('"kind":"match"')) throw new Error("Workbook contains formula errors");
-
-  if (options.previewDir) {
-    await fs.mkdir(options.previewDir, { recursive: true });
-    const previews = [["下载清单", `A1:I${Math.min(rows.length + 1, 8)}`], ...(coverage.length ? [["采集范围", `A1:D${Math.min(coverage.length + 1, 8)}`]] : [])];
-    for (const [name, range] of previews) {
-      const image = await workbook.render({ sheetName: name, range, scale: 1, format: "png" });
-      await fs.writeFile(path.join(options.previewDir, `${name}.png`), new Uint8Array(await image.arrayBuffer()));
-    }
-  }
-
-  const physicalDirectories = new Set([...rows.flatMap((row) => [row[7], row[8]]), ...coverage.map((row) => row[2])]);
-  for (const physical of physicalDirectories) await fs.mkdir(physical, { recursive: true });
-  const temp = path.join(root, `.${path.basename(output)}.${process.pid}.tmp.xlsx`);
-  let actualOutput = output;
-  try {
-    await (await SpreadsheetFile.exportXlsx(workbook)).save(temp);
-    const saved = await SpreadsheetFile.importXlsx(await FileBlob.load(temp));
-    const savedSheet = saved.worksheets.getItem("下载清单");
-    const actual = savedSheet.getRangeByIndexes(0, 0, rows.length + 1, 9).values;
-    if (JSON.stringify(actual) !== JSON.stringify([headers, ...rows])) throw new Error("Saved values mismatch");
-    const formulas = savedSheet.getRangeByIndexes(1, 5, rows.length, 4).formulas;
-    if (formulas.some((row) => row.some((value) => !String(value).startsWith("=HYPERLINK(")))) throw new Error("Saved hyperlink missing");
-    try {
-      await fs.rename(temp, output);
-    } catch (error) {
-      if (!["EPERM", "EBUSY", "EEXIST"].includes(error.code)) throw error;
-      actualOutput = await publishUpdate(temp, output);
-    }
-  } finally {
-    await fs.rm(temp, { force: true });
-    await fs.rm(`${temp}.inspect.ndjson`, { force: true });
-  }
-  return { output: actualOutput, records: rows.length, hyperlinks: rows.length * 4, directories: physicalDirectories.size, verified: true };
+  return exportPortable(options, data, root, output);
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const args = parseArgs(process.argv);
-  const result = await exportWorkbook({ input: args.input, outputRoot: args["output-root"], output: args.output, nodeModules: args["node-modules"], previewDir: args["preview-dir"], replace: args.replace });
+  const result = await exportWorkbook({ input: args.input, outputRoot: args["output-root"], output: args.output, previewDir: args["preview-dir"], python: args.python, replace: args.replace });
   console.log(JSON.stringify(result));
 }
 

@@ -2,10 +2,10 @@
   "default_library": "all",
   "libraries": {
     "bgm": {
-      "root": "F:/media/bgm"
+      "root": ""
     },
     "music": {
-      "root": "F:/media/music"
+      "root": ""
     }
   }
 }

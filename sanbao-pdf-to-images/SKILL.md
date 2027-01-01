@@ -33,11 +33,11 @@ metadata:
 以下命令中的 `<skill>` 为本技能的绝对路径，路径含空格时始终加引号。
 
 ```powershell
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf"
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --output "E:\导出\教材图片"
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\a.pdf" "E:\资料\b.pdf"
-python "<skill>/scripts/pdf_to_images.py" "E:\资料" --recursive --workers 4
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\*.pdf" --output "E:\导出" --format jpg
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf"
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf" --output "./output/教材图片"
+python "<skill>/scripts/pdf_to_images.py" "./input/a.pdf" "./input/b.pdf"
+python "<skill>/scripts/pdf_to_images.py" "./input" --recursive --workers 4
+python "<skill>/scripts/pdf_to_images.py" "./input/*.pdf" --output "./output" --format jpg
 ```
 
 指定 `--output` 时：仅发现一个 PDF，直接写入该目录；发现多个 PDF，则分别写入 `输出目录/PDF文件名/`。若不同 PDF 会写入同一目录，程序在转换前报错；应按来源分组调用并指定不同目录，不擅自改名。
@@ -60,9 +60,9 @@ python "<skill>/scripts/pdf_to_images.py" "E:\资料\*.pdf" --output "E:\导出"
 默认单页最多 80 百万像素，超过时停止该 PDF 并提示，不悄悄降低分辨率。确需超大图片且资源充足时可用 `--max-megapixels` 调高，或由用户明确选择较低 DPI。所有新图片在临时目录内检查页码、数量、尺寸和文件可读性后发布。此检查不等同于识别每个字是否正确，不能承诺所有 PDF 在任何放大倍率下都无细节损失。
 
 ```powershell
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf"
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --dpi 300
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --dpi auto --max-megapixels 120
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf"
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf" --dpi 300
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf" --dpi auto --max-megapixels 120
 ```
 
 ## 可选文字水印
@@ -80,23 +80,23 @@ python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --dpi auto --ma
 用户需要比较位置时，用已有的一张导出图片先生成 B、C、D 三种真实效果，展示 `comparison.png` 或打开 `index.html`：
 
 ```powershell
-python "<skill>/scripts/preview_watermarks.py" "E:\资料\教材\1.png" --output "E:\预览\水印位置"
+python "<skill>/scripts/preview_watermarks.py" "./input/教材/1.png" --output "./preview/水印位置"
 ```
 
 预览目录需避免已有同名预览文件；可用 `--text "指定文字"` 替换占位文字。预览只写入指定目录，不改输入图片。没有导出图片时，先单独渲染一页用于预览，不为试位置转换整批资料。
 
 ```powershell
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --watermark "你的资料名称"
-python "<skill>/scripts/pdf_to_images.py" "E:\资料\教材.pdf" --output "E:\导出\带水印" --watermark "你的资料名称" --watermark-position tile --watermark-opacity 0.12
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf" --watermark "你的资料名称"
+python "<skill>/scripts/pdf_to_images.py" "./input/教材.pdf" --output "./output/带水印" --watermark "你的资料名称" --watermark-position tile --watermark-opacity 0.12
 ```
 
-可选 `--watermark-color "#666666"`、`--watermark-font "C:\Windows\Fonts\msyh.ttc"`、`--watermark-font-size 32`（像素）、`--watermark-angle 30`（只作用于斜向和平铺）。字号默认随页面尺寸调整，长文字会缩小以适应页面；过长而无法适配时报错。Windows 默认优先使用微软雅黑，其他系统若缺少中文字体需指定支持水印文字的字体。
+可选 `--watermark-color "#666666"`、`--watermark-font "<实际字体文件路径>"`、`--watermark-font-size 32`（像素）、`--watermark-angle 30`（只作用于斜向和平铺）。字号默认随页面尺寸调整，长文字会缩小以适应页面；过长而无法适配时报错。Windows 默认优先使用微软雅黑，其他系统若缺少中文字体需指定支持水印文字的字体。
 
 水印在临时目录内逐张处理，所有页面处理成功后发布，不把整本图片同时放进内存。重新导出从原 PDF 渲染，不会叠加旧水印。`--watermark` 禁止与 `--existing skip` 同用，以免混用无水印或旧水印图片；需要已有图片加水印时，从原 PDF 重新导出至新目录，只有用户明确要求覆盖才用 `--existing overwrite`。添加功能本身不代表可以覆盖此前导出的图片。
 
 ## 依赖与执行
 
-转换依赖 Python 的 `pypdf`、`Pillow` 以及 Poppler 的 `pdfinfo`、`pdftoppm`。Python 包缺少时用 `python -m pip install pypdf Pillow` 安装；不因缺少分析依赖而跳过自动清晰度。先用 `Get-Command pdfinfo,pdftoppm` 检查；Codex 中可以通过 `load_workspace_dependencies` 获取自带工具位置。工具未在 PATH 时传 `--poppler-bin "包含两个程序的目录"`，或设置 `PDF_TO_IMAGES_POPPLER`。不要把带版本号的运行时绝对路径写入技能。
+转换依赖 Python 的 `pypdf`、`Pillow` 以及 Poppler 的 `pdfinfo`、`pdftoppm`。Python 包缺少时用 `python -m pip install pypdf Pillow` 安装；不因缺少分析依赖而跳过自动清晰度。先检查 PATH 中的 `pdfinfo`、`pdftoppm`（macOS/Linux 可用 `command -v`，Windows 可用 `Get-Command`）；宿主提供依赖管理能力时也可使用。工具未在 PATH 时传 `--poppler-bin "包含两个程序的目录"`，或设置 `PDF_TO_IMAGES_POPPLER`。不要把带版本号的运行时绝对路径写入技能。
 
 按用户给出的输入范围执行，不默认扫描整个工作区。文件夹批量处理时，一个 PDF 失败后继续处理其他 PDF，最终以非零退出码报告失败。每本先在输出目录的临时子目录渲染，核对页码和数量后发布为最终编号图片。
 

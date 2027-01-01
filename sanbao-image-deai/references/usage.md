@@ -17,7 +17,7 @@ Windows：
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/check_deps.py
-.\.venv\Scripts\python.exe scripts/humanize.py "D:\图片\示例.png"
+.\.venv\Scripts\python.exe scripts/humanize.py "./images/example.png"
 ```
 
 macOS/Linux：
@@ -70,4 +70,4 @@ PNG 保留透明通道，跳过 JPEG 重压缩；因此与 JPEG 路径的质感�
 python -m unittest discover -s tests -v
 ```
 
-Windows 在本次创建时实测；macOS/Linux 使用标准库跨平台路径与文件接口，但交付时若未在这些系统执行，不得称为已实测。
+测试结果以当前平台的实际执行为准；不能将其他环境或历史记录当作本机验证。

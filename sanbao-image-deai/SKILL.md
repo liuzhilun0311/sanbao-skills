@@ -8,7 +8,7 @@ metadata:
 
 # sanbao-image-deai(图片去AI化)
 
-A portable Python implementation based on humanize-image / deai-image, not an awesome-genmedia API adaptation. Requires Python 3.10+, Pillow, and NumPy; no API key, model service, ImageMagick, ExifTool, or Bash. Once dependencies are installed, processing is offline.
+A portable Python implementation based on humanize-image / deai-image. Requires Python 3.10+, Pillow, and NumPy; no API key, model service, ImageMagick, ExifTool, or Bash. Once dependencies are installed, processing is offline.
 
 ## 脚本入口
 

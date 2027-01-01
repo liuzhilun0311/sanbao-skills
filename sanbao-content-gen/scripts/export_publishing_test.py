@@ -22,10 +22,8 @@ spec.loader.exec_module(module)
 
 class PublishingTests(unittest.TestCase):
     def setUp(self):
-        runtime = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node"
-        self.node = os.environ.get("SANBAO_NODE", str(runtime / "bin/node.exe"))
-        self.marked = os.environ.get(
-            "SANBAO_MARKED", str(runtime / "node_modules/marked/lib/marked.esm.js"))
+        from markdown_contract import runtime_paths
+        self.node, self.marked = runtime_paths()
         if not Path(self.node).exists() or not Path(self.marked).exists():
             self.skipTest("Set SANBAO_NODE and SANBAO_MARKED to test export")
         self.temp = tempfile.TemporaryDirectory()

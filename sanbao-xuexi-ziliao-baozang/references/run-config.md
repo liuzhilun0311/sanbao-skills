@@ -5,7 +5,7 @@
 ```json
 {
   "module": "模块页面实际名称",
-  "outputRoot": "E:/7_学习资料",
+  "outputRoot": "/path/to/output",
   "limit": null,
   "entries": [
     {

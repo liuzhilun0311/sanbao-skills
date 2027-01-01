@@ -20,7 +20,6 @@ from urllib.parse import unquote
 CLIENTS = {"agents": ".agents", "codex": ".codex", "claude": ".claude"}
 SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "skill-backups"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-DEFAULT_BACKUP_ROOT = Path("E:/orca/backups/skill-links")
 
 
 def is_link(p):
@@ -112,16 +111,17 @@ def make_link(entry, target):
         raise RuntimeError(f"Junction creation exited {completed.returncode}: {detail}")
 
 
-def resolve_backup_root(value=None):
+def resolve_backup_root(value=None, home=None):
     configured = value if value is not None else os.environ.get("SANBAO_SKILL_BACKUP_ROOT")
-    root = Path(configured).expanduser() if configured else DEFAULT_BACKUP_ROOT
+    if configured:
+        root = Path(configured).expanduser()
+    else:
+        user_home = Path(home) if home is not None else Path.home()
+        state = user_home / ("AppData/Local" if os.name == "nt" else ".local/state")
+        root = state / "sanbao-skill-project-linker" / "backups"
     if not root.is_absolute():
         raise ValueError("Skill backup root must be an absolute path")
-    resolved = root.resolve()
-    if not configured and (resolved.drive.lower() != "e:" or
-                           not within(resolved, Path("E:/orca/backups").resolve())):
-        raise ValueError("Default Skill backups must stay under E:/orca/backups")
-    return resolved
+    return root.resolve()
 
 
 def copy_backup_entry(source, destination):
@@ -157,7 +157,10 @@ def backup_snapshot(entry):
         return ("directory", {child.name: backup_snapshot(child) for child in entry.iterdir()})
     if stat.S_ISREG(info.st_mode):
         with entry.open("rb") as stream:
-            return ("file", info.st_size, hashlib.file_digest(stream, "sha256").hexdigest())
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+            return ("file", info.st_size, digest.hexdigest())
     raise ValueError(f"Unsupported backup entry; original preserved: {entry}")
 
 
@@ -200,12 +203,20 @@ def move_to_backup(entry, stored):
     return "copy-verify-remove-entry"
 
 
-def plan_links(sources, home, clients, replace, retire, backup_root=None):
+def plan_links(sources, home, clients, replace, retire, backup_root=None, skills_dirs=None):
     home = Path(home).expanduser().resolve()
-    selected = set(clients or CLIENTS)
-    if not selected:
-        raise ValueError("No clients selected")
+    selected = set(clients or ())
+    if not selected and not skills_dirs:
+        raise ValueError("Select --client or --skills-dir explicitly")
     roots = {c: home / CLIENTS[c] / "skills" for c in CLIENTS if c in selected}
+    for index, raw in enumerate(skills_dirs or []):
+        directory = Path(raw).expanduser()
+        if not directory.is_absolute():
+            raise ValueError("--skills-dir must be an absolute directory")
+        directory = directory.resolve()
+        if directory in [item.resolve() for item in roots.values()]:
+            raise ValueError(f"Duplicate skill discovery directory: {directory}")
+        roots[f"custom-{index + 1}"] = directory
     sources_by_name, checks = {}, []
     for raw in sources:
         source = Path(raw).expanduser().resolve(strict=True)
@@ -215,6 +226,11 @@ def plan_links(sources, home, clients, replace, retire, backup_root=None):
         for client in CLIENTS:
             if within(source, (home / CLIENTS[client] / "skills").resolve()):
                 raise ValueError(f"Source must live outside client skill directories: {source}")
+        for directory in roots.values():
+            if within(source, directory.resolve()):
+                raise ValueError(f"Source must live outside target skill directories: {source}")
+            if within(directory.resolve(), source):
+                raise ValueError(f"Target skill directories must live outside the source: {directory}")
         sources_by_name[name] = source
         checks.append({"name": name, "source": str(source), "local_references": references(source, text)})
     for old in retire:
@@ -237,10 +253,10 @@ def plan_links(sources, home, clients, replace, retire, backup_root=None):
                 state = "replace"
             else:
                 state = "create"
-            target = home / ".agents" / "skills" / name if "agents" in selected and client != "agents" else source
+            target = home / ".agents" / "skills" / name if "agents" in selected and client in selected and client != "agents" else source
             actions.append({"operation": "link", "client": client, "entry": str(entry),
                             "target": str(target), "source": str(source), "state": state})
-    return {"home": str(home), "backup_root": str(resolve_backup_root(backup_root)),
+    return {"home": str(home), "backup_root": str(resolve_backup_root(backup_root, home)),
             "sources": checks, "actions": actions}
 
 
@@ -314,8 +330,9 @@ def main(argv=None):
     link = commands.add_parser("link", help="Plan links; mutate only with --apply")
     link.add_argument("sources", nargs="+")
     link.add_argument("--home", default=str(Path.home()))
-    link.add_argument("--backup-root", help="Absolute backup directory (or SANBAO_SKILL_BACKUP_ROOT); default: E:/orca/backups/skill-links")
+    link.add_argument("--backup-root", help="Absolute backup directory (or SANBAO_SKILL_BACKUP_ROOT); default: user state directory")
     link.add_argument("--client", action="append", choices=tuple(CLIENTS))
+    link.add_argument("--skills-dir", action="append", help="Absolute skill discovery directory for any host; repeatable")
     link.add_argument("--replace", action="store_true")
     link.add_argument("--retire", action="append", default=[])
     link.add_argument("--apply", action="store_true")
@@ -326,7 +343,7 @@ def main(argv=None):
             code = 1 if result["errors"] else 0
         else:
             plan = plan_links(args.sources, args.home, args.client, args.replace, args.retire,
-                              backup_root=args.backup_root)
+                              backup_root=args.backup_root, skills_dirs=args.skills_dir)
             result = apply_plan(plan) if args.apply else {"status": "planned", "plan": plan}
             code = 0
         print(json.dumps(result, ensure_ascii=False, indent=2))

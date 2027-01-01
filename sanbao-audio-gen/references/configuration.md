@@ -1,7 +1,8 @@
 # Unified local configuration
 
-Path: `$CODEX_HOME/config/voice-bridge/config.json`, defaulting to
-`~/.codex/config/voice-bridge/config.json` when `CODEX_HOME` is unset.
+Path: `$XDG_CONFIG_HOME/sanbao-audio-gen/config.json` (default
+`~/.config/sanbao-audio-gen/config.json`), or `%APPDATA%/sanbao-audio-gen/config.json`
+on Windows. `VOICE_BRIDGE_CONFIG` overrides the file path.
 The file is created by the first successful `configure` command.
 
 Use this PowerShell variable for the commands below:

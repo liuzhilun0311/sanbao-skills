@@ -10,12 +10,12 @@ metadata:
 
 统一查询两个已有曲库，保留各自的分类、用途参考和编号：
 
-| 库名 | 默认位置 | 选用方向 |
+| 库名 | 配置位置 | 选用方向 |
 | --- | --- | --- |
-| bgm | F:/media/bgm | 旁白铺底、教学解说、宣传、叙事和氛围配乐 |
-| music | F:/media/music | 指定歌曲、熟悉旋律、DJ 版本、歌曲混剪与器乐版本 |
+| bgm | 由用户配置 | 旁白铺底、教学解说、宣传、叙事和氛围配乐 |
+| music | 由用户配置 | 指定歌曲、熟悉旋律、DJ 版本、歌曲混剪与器乐版本 |
 
-库位置由 [config.json](config.json) 的 libraries 配置。默认查询两个库；明确要求配乐或歌曲时先用对应的 --library。需要比较两种方向时跨库查询，不把曲库分类当作具体音频的保证。
+库位置由 [config.json](config.json) 的 libraries 配置，分发版本留空。首次使用由用户提供实际曲库目录；也可通过 `SANBAO_MUSIC_CONFIG` 指向技能目录外的私有配置，或使用 `--library <库名> --root "<实际曲库路径>"`。不预设盘符、曲目或其他用户的编号存在。默认查询两个库；明确要求配乐或歌曲时先用对应的 --library。需要比较两种方向时跨库查询，不把曲库分类当作具体音频的保证。
 
 ## 脚本入口
 
@@ -45,7 +45,7 @@ python "<skill>/scripts/library.py" search --query "温暖" --limit 5
 python "<skill>/scripts/library.py" --library bgm search --use promo --query "资料推广 温暖" --limit 5
 python "<skill>/scripts/library.py" --library music search --query "悬溺" --limit 5
 python "<skill>/scripts/library.py" get bgm:E001 music:P0001
-python "<skill>/scripts/library.py" copy bgm:E001 music:P0001 --dest "F:/projects/example/assets/music"
+python "<skill>/scripts/library.py" copy bgm:E001 music:P0001 --dest "./project/assets/music"
 ~~~
 
 --library all（默认）、bgm、music 以及 --root 都放在子命令之前。--root 只接受已明确选择的一个库，例如 --library bgm --root "绝对路径"。只选择一个库时不要求另一个库可用；跨库查询中任一索引无效会报告错误，不静默丢掉该库。

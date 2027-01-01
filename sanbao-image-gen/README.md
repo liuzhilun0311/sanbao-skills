@@ -21,7 +21,7 @@
 ```text
 $sanbao-image-gen 生成一张海边落日图片
 $sanbao-image-gen 用 banana21 生成海边落日，2K
-$sanbao-image-gen 用 sunburst26 将这张本地图片改成水彩风格：C:/images/beach.png
+$sanbao-image-gen 用 sunburst26 将这张本地图片改成水彩风格：./images/beach.png
 $sanbao-image-gen 用 flare26 生成海浪 GIF，9 帧，每帧 200 毫秒
 ```
 

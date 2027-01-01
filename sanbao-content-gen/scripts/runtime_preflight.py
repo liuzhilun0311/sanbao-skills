@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from markdown_contract import runtime_paths
+from markdown_contract import module_entry, runtime_paths
 
 
 def inspect_runtime(profile="full", workspace=None):
@@ -38,16 +38,16 @@ def inspect_runtime(profile="full", workspace=None):
                profile != "content")
     except (OSError, subprocess.SubprocessError) as exc:
         record("node/marked", False, str(exc), profile != "content")
-    runtime = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node"
-    playwright = os.environ.get("SANBAO_PLAYWRIGHT") or str(runtime / "node_modules/playwright/index.mjs")
-    browser = os.environ.get("SANBAO_BROWSER") or (
-        "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" if os.name == "nt"
-        else shutil.which("chromium") or "")
+    playwright = module_entry("playwright", node)
+    browser = os.environ.get("SANBAO_BROWSER") or next(
+        (found for name in ("chromium", "chromium-browser", "google-chrome", "msedge")
+         if (found := shutil.which(name))), "")
     if publishing:
         try:
             script = ("import {chromium} from " + json.dumps(Path(playwright).resolve().as_uri())
-                      + "; const b=await chromium.launch({headless:true,executablePath:"
-                      + json.dumps(browser) + "}); const p=await b.newPage();"
+                      + "; const options={headless:true}; const executable=" + json.dumps(browser)
+                      + "; if(executable)options.executablePath=executable;"
+                      "const b=await chromium.launch(options); const p=await b.newPage();"
                       "await p.setContent('<p>preflight</p>');"
                       "if(await p.locator('p').innerText()!=='preflight') process.exitCode=1;"
                       "await b.close();")

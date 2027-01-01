@@ -41,7 +41,7 @@ python scripts/task_parameters.py --out <供用户填写的MD> [--task-name <已
 填写后留存：
 
 ```text
-python scripts/task_parameters.py --filled <用户填写完毕的MD> --output-root <输出父目录> --timezone Asia/Shanghai --input <实际材料文件> [--input <其他材料>] [--supplements <内部补充JSON>] [--scope <范围>]
+python scripts/task_parameters.py --filled <用户填写完毕的MD> --output-root <输出父目录> --timezone <用户时区> --input <实际材料文件> [--input <其他材料>] [--supplements <内部补充JSON>] [--scope <范围>]
 python scripts/task_parameters.py --filled <用户填写完毕的MD> --state <已有任务/_work/task.json> [--input <实际材料文件>] [--scope <范围>]
 ```
 

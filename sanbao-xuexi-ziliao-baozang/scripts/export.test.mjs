@@ -3,17 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
-import { exportWorkbook, headers, publishUpdate } from "./export.mjs";
-
-const nodeModules = process.env.CODEX_NODE_MODULES;
-if (!nodeModules) throw new Error("CODEX_NODE_MODULES is required");
-
-async function library() {
-  const resolver = createRequire(path.join(nodeModules, "..", "artifact-resolver.cjs"));
-  return import(pathToFileURL(resolver.resolve("@oai/artifact-tool")).href);
-}
+import { exportWorkbook, headers, publishUpdate, portableWorkbook } from "./export.mjs";
 
 function input(root) {
   const imageA = path.join(root, "测试模块", "子模块", "语文", "七年级上册", "展示图", "资料A");
@@ -27,16 +17,13 @@ function input(root) {
 test("exports nine columns, four hyperlink fields and merges", async () => {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), "xuexi-export-"));
   try {
-    const first = await exportWorkbook({ input: input(temp), outputRoot: temp, nodeModules, quiet: true });
+    const first = await exportWorkbook({ input: input(temp), outputRoot: temp, quiet: true });
     assert.equal(first.records, 3);
-    const { FileBlob, SpreadsheetFile } = await library();
-    const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(first.output));
-    const sheet = workbook.worksheets.getItem("下载清单");
-    assert.deepEqual(sheet.getRange("A1:I1").values[0], headers);
-    assert.equal(sheet.getUsedRange().values.length - 1, 3);
-    const formulas = sheet.getRange("F2:I4").formulas;
-    assert.ok(formulas.every((row) => row.every((value) => String(value).startsWith("=HYPERLINK("))));
-    assert.equal(sheet.getRange("D4").values[0][0], "七年级 / 第一套");
+    const workbook = await portableWorkbook({action: "read", path: first.output});
+    assert.deepEqual(workbook.values[0], headers);
+    assert.equal(workbook.values.length - 1, 3);
+    assert.ok(workbook.hyperlinks.every(row => row.every(value => typeof value === "string" && value.length)));
+    assert.equal(workbook.values[3][3], "七年级 / 第一套");
   } finally {
     await fs.rm(temp, { recursive: true, force: true });
   }
@@ -45,9 +32,9 @@ test("exports nine columns, four hyperlink fields and merges", async () => {
 test("refuses overwrite without replace and deduplicates with replace", async () => {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), "xuexi-export-"));
   try {
-    await exportWorkbook({ input: input(temp), outputRoot: temp, nodeModules, quiet: true });
-    await assert.rejects(() => exportWorkbook({ input: input(temp), outputRoot: temp, nodeModules, quiet: true }), /Output exists/);
-    const merged = await exportWorkbook({ input: input(temp), outputRoot: temp, nodeModules, quiet: true, replace: true });
+    await exportWorkbook({ input: input(temp), outputRoot: temp, quiet: true });
+    await assert.rejects(() => exportWorkbook({ input: input(temp), outputRoot: temp, quiet: true }), /Output exists/);
+    const merged = await exportWorkbook({ input: input(temp), outputRoot: temp, quiet: true, replace: true });
     assert.equal(merged.records, 3);
   } finally {
     await fs.rm(temp, { recursive: true, force: true });
@@ -68,4 +55,19 @@ test("locked-workbook fallback preserves an existing update file", async () => {
   } finally {
     await fs.rm(temp, { recursive: true, force: true });
   }
+});
+
+test("portable export keeps formula-looking input literal and produces an HTML data preview", async () => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "xuexi-literal-"));
+  try {
+    const data = input(temp);
+    data.rows[0].name = '=HYPERLINK("https://invalid.test","literal")';
+    const previewDir = path.join(temp, "preview");
+    const result = await exportWorkbook({input: data, outputRoot: temp, previewDir});
+    const saved = await portableWorkbook({action: "read", path: result.output});
+    assert.equal(saved.values[1][4], data.rows[0].name);
+    assert.equal(result.previews.length, 2);
+    assert.match(await fs.readFile(result.previews[0], "utf8"), /数据预览/);
+    assert.ok(result.previews.every(name => name.endsWith(".html")));
+  } finally { await fs.rm(temp, {recursive: true, force: true}); }
 });

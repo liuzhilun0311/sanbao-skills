@@ -30,11 +30,11 @@ Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频�
 
 ## 安装
 
-下面以 Codex 为例。其他智能体需支持读取 `SKILL.md`，并按各自的技能发现目录安装；具体工具、浏览器和运行环境是否可用，仍需按目标技能检查。
+将完整技能目录安装到所用智能体明确支持的技能发现目录。具体工具、浏览器和运行环境是否可用，仍需按目标技能检查。
 
-### 方式一：让 Codex 安装指定技能
+### 方式一：使用宿主安装工具（可选）
 
-在 Codex 对话中调用内置的 `skill-installer`，给出技能的 GitHub 路径。例如：
+若当前智能体提供 `skill-installer`，可给出技能的 GitHub 路径；没有该工具时直接使用下方的链接方式。例如：
 
 ```text
 $skill-installer 安装这个技能：https://github.com/liuzhilun0311/sanbao-skills/tree/main/sanbao-image-to-prompt
@@ -57,27 +57,27 @@ git clone https://github.com/liuzhilun0311/sanbao-skills.git
 cd sanbao-skills
 ```
 
-先预览安装计划。以下命令从仓库根目录运行，只选择两个技能，并将入口放到用户级 `~/.agents/skills/`：
+先预览安装计划。以下命令从仓库根目录运行，只选择两个技能；将 `<技能发现目录绝对路径>` 替换为所用宿主的真实目录：
 
 ```sh
-python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --client agents
+python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --skills-dir "<技能发现目录绝对路径>"
 ```
 
 确认计划后，加上 `--apply` 执行：
 
 ```sh
-python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --client agents --apply
+python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --skills-dir "<技能发现目录绝对路径>" --apply
 ```
 
 将示例中的两个目录替换为需要安装的技能目录即可。macOS/Linux 如果使用 `python3` 命令，请相应替换 `python`。
 
-已有同名副本或不同链接时，脚本默认拒绝覆盖。确实需要替换时，先去掉 `--apply` 并增加 `--replace` 查看计划，再加 `--apply` 执行；旧入口会备份到 `~/.agents/skill-backups/`，结果中会给出清单位置。更多客户端、迁移与恢复说明见[技能链接管理](sanbao-skill-project-linker/SKILL.md)。
+已有同名副本或不同链接时，脚本默认拒绝覆盖。确实需要替换时，先去掉 `--apply` 并增加 `--replace` 查看计划，再加 `--apply` 执行；旧入口会备份到用户状态目录（macOS/Linux：`~/.local/state/sanbao-skill-project-linker/backups/`；Windows：`~/AppData/Local/sanbao-skill-project-linker/backups/`），也可用 `--backup-root` 指定绝对路径，结果中会给出清单位置。更多客户端、迁移与恢复说明见[技能链接管理](sanbao-skill-project-linker/SKILL.md)。
 
 链接安装后应保留仓库目录。需要更新时在仓库中运行 `git pull --ff-only`；若有本地修改或分支分歧，先处理 Git 提示。移动仓库后需要重新建立链接。
 
 ### 确认安装与调用
 
-Codex 支持用户级 `~/.agents/skills/` 和项目级 `.agents/skills/`，并可跟随技能目录链接。安装后可在 Codex CLI/IDE 中用 `/skills` 查看，或输入 `$` 选择技能；若没有出现，重启 Codex。参见 [Codex 官方技能说明](https://learn.chatgpt.com/docs/build-skills)。
+安装到所用智能体明确支持的技能发现目录；自定义目录可用 `--skills-dir "<绝对路径>"`。`--client codex` 等参数只是对应目录的快捷写法，不代表所有技能对该宿主均已验证。通过宿主技能列表检查是否发现入口；必要时新建会话或重新加载。
 
 调用示例（在智能体对话中输入，不是终端命令）：
 
@@ -102,12 +102,20 @@ $sanbao-music-lib 为这个三分钟的科普视频，从本地曲库选择适�
 | 图片质感处理 | Python 3.10+、Pillow、NumPy；使用技能自带的 `requirements.txt` |
 | 海报排版 | Node.js 18+，本机 Chrome、Edge 或兼容 Chromium；见[准备与安装](sanbao-poster-gen/README.md) |
 | 音乐下载 | Python 3.11+、musicdl；账号、可选 Cookie 和 FFmpeg 按任务需要配置，见[技能说明](sanbao-music-download/SKILL.md) |
-| 本地曲库 | Python 3.11+，已有音频文件及有效曲库索引；在 [config.json](sanbao-music-lib/config.json) 中将示例曲库路径改为自己的位置 |
+| 本地曲库 | Python 3.11+，已有音频文件及有效曲库索引；在 [config.json](sanbao-music-lib/config.json)、外部 `SANBAO_MUSIC_CONFIG` 或 `--root` 中提供实际曲库路径 |
 | PDF 转图片 | Python、pypdf、Pillow，以及 Poppler 的 `pdfinfo` 和 `pdftoppm` |
 | 水印 | Python、PyMuPDF；图片需 Pillow，HTML 还需 BeautifulSoup4、Playwright 和本机浏览器 |
-| 成套图文、微信资料采集 | 根据输出格式、生成服务或采集入口准备相应环境，分别查看[内容创作](sanbao-content-gen/SKILL.md)和[资料采集](sanbao-xuexi-ziliao-baozang/SKILL.md) |
+| 成套图文 | 根据输出格式和生成服务准备环境，见[内容创作](sanbao-content-gen/SKILL.md) |
+| 微信资料采集 | Node.js、微信操作能力；默认工作簿导出需 Python 和 openpyxl，见[资料采集](sanbao-xuexi-ziliao-baozang/SKILL.md) |
 
 图片、视频和语音生成使用各技能配置的服务接口，需要自行准备相应账号和权限，可能产生服务费用。仓库不提供密钥，也不包含本地曲库音频或用户资料。
+
+## 通用性与本地配置
+
+- 技能按需独立安装，不要求使用某个智能体，也不将个人路径、账号、偏好或历史任务作为分发默认。
+- 运行时依赖按功能准备；模型接口和专用应用规则属于功能适配，不代表任意服务都可直接互换。
+- `agents/openai.yaml` 是可选的宿主界面元数据，不是执行技能的前提。
+- 私有配置和缓存留在用户目录或通过环境变量指定；示例中的路径和输入应替换为本次真实材料。
 
 ## 仓库维护
 

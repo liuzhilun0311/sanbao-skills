@@ -63,9 +63,9 @@ python <sanbao-audio-gen>/library/scripts/library_server.py
 调整停顿复用相同语音的基础缓存，不再次请求付费接口；首次生成会同时保留
 无追加静音的基础样本。历史记录未保存该字段时按 0 秒处理。
 
-试听音频与参数放在 `$CODEX_HOME/data/voice-bridge/samples`，
-未设置 `CODEX_HOME` 时为当前用户的 `~/.codex/data/voice-bridge/samples`。
-服务状态与诊断日志放在 `$CODEX_HOME/data/voice-library`。
+试听音频与参数放在 `<语音数据目录>/samples`，
+数据目录由 `VOICE_BRIDGE_DATA` 指定，否则使用 `$XDG_DATA_HOME/sanbao-audio-gen`（默认 `~/.local/share/sanbao-audio-gen`）；Windows 使用 `%LOCALAPPDATA%/sanbao-audio-gen`。
+服务状态与诊断日志放在 `<语音数据目录>/library`。
 页面会自动保存当前平台以及各平台的音色、文案、表达、模型参数、语速、
 本地停顿、版本和筛选词到该目录的 `preferences.json`，下次打开时恢复。
 保存带递增修订号，旧请求不会覆盖已保存的新选择；恢复时舍弃失效字段，

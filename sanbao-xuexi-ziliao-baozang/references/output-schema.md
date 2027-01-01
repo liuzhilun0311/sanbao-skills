@@ -11,9 +11,9 @@
       "name": "资料完整标题",
       "source": "不含个人 uid 的标准资料页",
       "pan": "https://pan.baidu.com/s/share-id?pwd=abcd",
-      "imageDir": "E:/7_学习资料/模块/.../展示图/资料名称",
+      "imageDir": "/path/to/output/模块/.../展示图/资料名称",
       "images": [
-        {"type": "封面", "source": "https://图片地址", "localPath": "E:/.../封面.png"}
+        {"type": "封面", "source": "https://图片地址", "localPath": "/path/to/output/.../封面.png"}
       ],
       "navigation": ["模块", "页面原始子模块", "页面原始入口"]
     }

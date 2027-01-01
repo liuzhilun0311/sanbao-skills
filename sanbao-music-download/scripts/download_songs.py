@@ -218,7 +218,7 @@ def safe_filename(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", type=Path)
-    parser.add_argument("--out", type=Path, default=Path("F:/media/music"))
+    parser.add_argument("--out", type=Path, default=Path.cwd() / "music_output")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--sources", nargs="+", default=DEFAULT_SOURCES)

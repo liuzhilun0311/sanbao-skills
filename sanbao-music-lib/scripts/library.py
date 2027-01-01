@@ -6,6 +6,7 @@ from copy import copy
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -27,7 +28,8 @@ QUERY_GROUPS = [
 
 @lru_cache(maxsize=1)
 def library_config():
-    return json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text(encoding="utf-8"))
+    config = Path(os.environ.get("SANBAO_MUSIC_CONFIG", str(Path(__file__).resolve().parents[1] / "config.json"))).expanduser()
+    return json.loads(config.read_text(encoding="utf-8"))
 
 
 def description_info(track):
@@ -351,13 +353,17 @@ def main(argv=None):
         if args.min_duration is not None and args.max_duration is not None and args.min_duration > args.max_duration:
             parser.error("--min-duration must not exceed --max-duration")
     selected_names = ["bgm", "music"] if args.library == "all" else [args.library]
-    roots = [Path(value["root"]).resolve() for value in config["libraries"].values()]
+    roots = [Path(value["root"]).expanduser().resolve() for value in config["libraries"].values() if value.get("root")]
     if args.root is not None:
         roots.append(args.root.resolve())
     if args.command == "uses":
         result = {"libraries": [{"library": name, "uses": video_uses(name)} for name in selected_names]}
     else:
-        contexts = {name: catalog(args.root if args.root is not None else Path(config["libraries"][name]["root"]))
+        if args.root is None:
+            missing = [name for name in selected_names if not config["libraries"][name].get("root")]
+            if missing:
+                raise ValueError("Configure library roots in config.json or SANBAO_MUSIC_CONFIG, or select --library and --root: " + ", ".join(missing))
+        contexts = {name: catalog(args.root if args.root is not None else Path(config["libraries"][name]["root"]).expanduser())
                     for name in selected_names}
         if args.command == "categories":
             result = {"libraries": [{"library": name, **category_summary(tracks)}

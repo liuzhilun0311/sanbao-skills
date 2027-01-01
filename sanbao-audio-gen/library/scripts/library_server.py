@@ -35,7 +35,7 @@ BUILD_ID = hashlib.sha256(b"".join(path.read_bytes() for path in (
 
 
 def data_root():
-    return Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "data" / "voice-library"
+    return library.data_root() / "library"
 
 
 def validate_preferences(value, recover=False):
@@ -332,7 +332,7 @@ def running_url(root=None):
             return None
         origin = f"http://127.0.0.1:{port}"
         request = urllib.request.Request(origin + "/api/health", headers={"X-Session-Token": state["token"]})
-        with urllib.request.urlopen(request, timeout=1) as response:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=1) as response:
             health = json.load(response)
             expected_root = root or library.library_path(argparse.Namespace(library=None))
             if (health.get("app") == "voice-library" and health.get("version") == SERVER_VERSION

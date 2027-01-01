@@ -6,17 +6,19 @@ Official integration references:
 - Remotion staticFile: https://www.remotion.dev/docs/staticfile
 - Hyperframes: https://github.com/heygen-com/hyperframes
 
-`synthesize` exports:
+`synthesize` normally exports audio and metadata. Add `--handoff remotion`,
+`--handoff hyperframes`, or `--handoff all` only for the requested video framework:
+
 
 - `audio.wav`: joined narration, including requested pauses.
 - `clips/<scene-id>.wav`: one independently usable clip per scene.
 - `manifest.json`: relative asset paths, real seconds, frame positions, original
   text, chosen voice/model/settings, and SHA-256 hashes; never credentials.
-- `remotion.tsx`: a reusable `Voiceover` component and composition duration.
-- `hyperframes.html`: a timeline fragment with an audio track.
+- Optional `remotion.tsx`: a reusable `Voiceover` component and composition duration.
+- Optional `hyperframes.html`: a timeline fragment with an audio track.
 - `checkpoint.json`: resumable completed-scene metadata, without credentials.
 
-Choose an output directory inside the video's `public` directory when possible,
+For these framework integrations, choose an output directory inside the video's `public` directory when appropriate,
 for example `<project>/public/voiceover`, with `--public-prefix voiceover`.
 Otherwise copy the complete generated output directory there and preserve relative
 paths. The prefix is a public asset path, not a filesystem path. Generated snippets

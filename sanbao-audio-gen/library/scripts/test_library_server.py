@@ -21,7 +21,7 @@ class ServerTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         environment = patch.dict(os.environ, {
-            "CODEX_HOME": str(self.root),
+            "VOICE_BRIDGE_DATA": str(self.root / "data"),
             "VOICE_BRIDGE_CONFIG": str(self.root / "config.json"),
             "DOUBAO_TTS_API_KEY": "offline-no-real-key",
             "DASHSCOPE_API_KEY": "offline-bailian-key",
@@ -44,7 +44,7 @@ class ServerTests(unittest.TestCase):
         request = urllib.request.Request(
             self.app.origin + path, headers=headers,
             data=json.dumps(payload).encode() if payload is not None else None)
-        return urllib.request.urlopen(request, timeout=8)
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=8)
 
     def test_platform_catalogues_are_separate_and_never_expose_credentials(self):
         with self.request("/", token=False) as response:
@@ -131,7 +131,7 @@ class ServerTests(unittest.TestCase):
                        {"app": "voice-library", "version": server.SERVER_VERSION,
                         "build": "old-build", "skillRoot": str(server.BRIDGE_ROOT),
                         "sampleLibrary": str(self.app.library_root)}):
-            with patch.object(server.urllib.request, "urlopen",
+            with patch.object(server.urllib.request.OpenerDirector, "open",
                               return_value=io.BytesIO(json.dumps(health).encode())):
                 self.assertIsNone(server.running_url(self.app.library_root))
 

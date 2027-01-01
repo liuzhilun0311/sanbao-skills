@@ -12,7 +12,7 @@ test('public template works when local config is absent; local config is preserv
     fs.mkdirSync(path.join(root, 'config'));
     const url = pathToFileURL(path.join(root, 'scripts', 'video.mjs'));
     const fields = {api_base_url: 'string', credential_file: 'string'};
-    const example = {api_base_url: 'https://code.heihuzi.ai', credential_file: '~/.codex/config/video-gen/.env'};
+    const example = {api_base_url: 'https://code.heihuzi.ai', credential_file: '~/.config/sanbao-video-gen/.env'};
     fs.writeFileSync(path.join(root, 'config', 'runtime.example.json'), JSON.stringify(example));
     assert.deepEqual(loadRuntimeConfig(url, fields).settings, example);
     const local = path.join(root, 'config', 'runtime.json');

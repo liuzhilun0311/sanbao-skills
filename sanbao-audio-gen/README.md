@@ -8,7 +8,7 @@
 
 需要 Python 3.10 或更新版本，运行脚本仅使用 Python 标准库。使用旧版百炼 Qwen3 模型的数值变速，或选择需要解码、重采样的音频格式时，另需安装 FFmpeg 并将其加入 PATH。
 
-本机共享安装位置为 `~/.agents/skills/sanbao-audio-gen`。移动技能不改变独立保存的凭据、试听缓存和偏好数据目录。
+安装位置由所用智能体的技能发现配置决定。移动技能不改变独立保存的凭据、试听缓存和偏好数据目录。
 下列配置检查可从技能目录执行；正式任务从外部项目目录通过脚本绝对路径调用，
 文案和成品均放在该项目中。
 
@@ -36,7 +36,7 @@
 
    Windows 使用当前用户 DPAPI 加密保存密钥。其他系统通过进程环境提供 `DOUBAO_TTS_API_KEY` 或 `DASHSCOPE_API_KEY`；脚本不会自动加载 `.env` 文件。环境变量优先于已保存密钥。
 
-默认配置位于 `$CODEX_HOME/config/voice-bridge/config.json`，未设置 `CODEX_HOME` 时使用 `~/.codex/config/voice-bridge/config.json`。目录名称保留以兼容改名前的配置；配置由 `configure` 创建，不需要复制到技能目录。`VOICE_BRIDGE_CONFIG` 可指定其他本机配置文件。
+默认配置位于 `$XDG_CONFIG_HOME/sanbao-audio-gen/config.json`（默认 `~/.config/sanbao-audio-gen/config.json`）；Windows 使用 `%APPDATA%/sanbao-audio-gen/config.json`。配置由 `configure` 创建，不需要复制到技能目录。`VOICE_BRIDGE_CONFIG` 可指定其他本机配置文件。
 
 [配置示例](config/config.example.json) 仅展示字段，不含凭据，也不会被自动加载。工作空间占位符需要替换成自己的值。更详细的设置和模型切换见 [配置说明](references/configuration.md)。
 
@@ -87,9 +87,9 @@ python <absolute-voice_bridge.py-path> synthesize --provider bailian --text-file
 | `audio.wav` | 合并后的完整配音，包含指定的停顿 |
 | `clips/` | 每段独立音频 |
 | `manifest.json` | 实际时长、分段位置和生成参数 |
-| `remotion.tsx` / `hyperframes.html` | 视频工程接入片段 |
+| `remotion.tsx` / `hyperframes.html` | 仅用 `--handoff remotion`、`hyperframes` 或 `all` 时生成的可选视频接入片段 |
 | `checkpoint.json` | 分段任务恢复信息 |
 
 详细用法见 [视频接入说明](references/video-handoff.md)。时长来自实际音频；逐字时间数据取决于平台是否返回，不会自动估算字幕。
 
-试听缓存默认保存在 `$CODEX_HOME/data/voice-bridge/samples`；未设置 `CODEX_HOME` 时使用 `~/.codex/data/voice-bridge/samples`。
+试听缓存默认保存在 `<语音数据目录>/samples`；数据目录由 `VOICE_BRIDGE_DATA` 覆盖，否则为 `$XDG_DATA_HOME/sanbao-audio-gen`（默认 `~/.local/share/sanbao-audio-gen`）；Windows 使用 `%LOCALAPPDATA%/sanbao-audio-gen`。

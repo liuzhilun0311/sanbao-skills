@@ -10,14 +10,26 @@ import subprocess
 from document_layout import caption_after, normalize_layout, text_of
 
 
+def module_entry(name, node=None):
+    override = os.environ.get("SANBAO_" + name.upper())
+    if override:
+        return str(Path(override).expanduser().resolve())
+    node = node or os.environ.get("SANBAO_NODE") or shutil.which("node") or "node"
+    bases = [str(Path.cwd()), str(Path(__file__).resolve().parents[1])]
+    script = ("import {createRequire} from 'node:module'; import path from 'node:path';"
+              "const bases=" + json.dumps(bases) + "; let found=false;"
+              "for(const base of bases){try{console.log(createRequire(path.join(base,'package.json')).resolve("
+              + json.dumps(name) + "));found=true;break;}catch{}}if(!found)process.exit(1);")
+    try:
+        return subprocess.check_output([node, "--input-type=module", "--eval", script],
+                                       encoding="utf-8", stderr=subprocess.DEVNULL, timeout=10).strip()
+    except (OSError, subprocess.SubprocessError):
+        return name
+
+
 def runtime_paths():
-    runtime = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node"
-    node = os.environ.get("SANBAO_NODE") or str(runtime / "bin" / (
-        "node.exe" if os.name == "nt" else "node"))
-    if not Path(node).is_file():
-        node = shutil.which(node) or shutil.which("node") or node
-    marked = os.environ.get("SANBAO_MARKED") or str(runtime / "node_modules/marked/lib/marked.esm.js")
-    return node, marked
+    node = os.environ.get("SANBAO_NODE") or shutil.which("node") or "node"
+    return node, module_entry("marked", node)
 
 
 def parse(path, node=None, marked=None):

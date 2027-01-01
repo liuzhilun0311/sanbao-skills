@@ -49,14 +49,12 @@ def open_image(path):
 
 def external_workspace(value):
     path = Path(value).expanduser().resolve()
-    codex_skills = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "skills"
-    roots = [codex_skills.resolve(), (Path.home() / ".agents/skills").resolve(),
-             Path(__file__).resolve().parents[2]]
-    if any(path == root or path.is_relative_to(root) for root in roots):
-        raise ValueError("Outputs must be outside skill directories and the reference library")
+    skill_root = Path(__file__).resolve().parents[1]
+    if path == skill_root or path.is_relative_to(skill_root):
+        raise ValueError("Outputs must be outside the skill directory")
     for parent in (path, *path.parents):
-        if (parent / "README.md").is_file() and (parent / "categories").is_dir() and (parent / "image-generation").is_dir():
-            raise ValueError("Outputs cannot be inside an awesome-genmedia checkout")
+        if (parent / "SKILL.md").is_file():
+            raise ValueError("Outputs must be outside skill directories")
     if path.exists():
         raise ValueError("Use a new workspace; existing directories are never overwritten")
     return path

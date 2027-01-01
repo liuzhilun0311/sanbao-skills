@@ -10,7 +10,7 @@
 python scripts/runtime_preflight.py --profile <content|plan|images|publish|full> --workspace <存在的工作目录>
 ```
 
-从结果读取实际Python、Node、marked、浏览器和可用渲染器路径。可用 `SANBAO_NODE`、`SANBAO_MARKED`、`SANBAO_PLAYWRIGHT`、`SANBAO_BROWSER` 指定本机环境。预检实际运行marked及适用的浏览器启动；Word注册信息只证明可用候选，不代表DOCX已渲染。预检不调用生图服务、不验证API凭据。
+从结果读取实际Python、Node、marked、浏览器和可用渲染器路径。Node 从 PATH 查找，marked 和 Playwright 从当前项目或技能目录的 Node 模块解析；未安装时报告缺失，不假设某个智能体的私有运行目录。Playwright 默认使用其已安装浏览器，也可用 `SANBAO_NODE`、`SANBAO_MARKED`、`SANBAO_PLAYWRIGHT`、`SANBAO_BROWSER` 指定本机环境。预检实际运行marked及适用的浏览器启动；Word注册信息只证明可用候选，不代表DOCX已渲染。预检不调用生图服务、不验证API凭据。
 
 ## 内容与长平台草稿
 

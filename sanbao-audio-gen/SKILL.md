@@ -59,8 +59,8 @@ Windows 可由用户交互运行 `python <script> configure <provider> --save-ke
 百炼缺少工作空间 ID 时，通过 `configure bailian --workspace <id>` 保存。
 
 配置路径由 `VOICE_BRIDGE_CONFIG` 覆盖，否则为
-`$CODEX_HOME/config/voice-bridge/config.json`（未设置 CODEX_HOME 时用 `~/.codex`）。
-复用已有配置和缓存，不因技能改名而迁移或重置；仅在用户要求长期修改时更新指定默认值。
+`$XDG_CONFIG_HOME/sanbao-audio-gen/config.json`（默认 `~/.config/sanbao-audio-gen/config.json`；Windows 使用 `%APPDATA%/sanbao-audio-gen/config.json`）。
+已有其他位置的配置用 `VOICE_BRIDGE_CONFIG` 指向原文件，缓存用 `VOICE_BRIDGE_DATA` 或 `--library` 指定，不自动迁移或重置；仅在用户要求长期修改时更新指定默认值。
 配置字段和模型切换方法见 [references/configuration.md](references/configuration.md)。
 
 ## 默认值与输出位置
@@ -101,7 +101,7 @@ python <script> samples
 `preview` 普通文本限 1–150 字符；SSML 源码最多 2000 字符、朗读文本最多 150 字符。
 省略文本时使用固定试听句；先加 `--dry-run`
 检查不会收费。已有组合复用缓存；`--take 2` 请求另一个可能收费的版本。
-音频保存在 `$CODEX_HOME/data/voice-bridge/samples`，不放技能目录。
+音频保存在 `<语音数据目录>/samples`，不放技能目录。
 `preview --pause-after 0.5` 可在试听末尾本地追加静音，范围 0–60 秒，
 默认 0；下载音频包含此停顿。仅改变停顿时复用基础语音缓存，不再次收费。
 豆包的各类分类参数使用官方 inline tags；百炼通过 `--instructions` 表达情绪。
@@ -166,7 +166,7 @@ python <script> synthesize --provider bailian --text-file <utf8.txt> --voice lon
 ## 验证与交付
 
 读取 `manifest.json`，验证 WAV 可解码、时长大于零，然后给出主音频、
-清单和接入片段的绝对路径。有必要试听时直接展示本地 `audio.wav`。
+清单的绝对路径。只有用户需要对应视频框架时才加 `--handoff remotion|hyperframes|all` 并交付接入片段；默认不生成框架专用文件。有必要试听时直接展示本地 `audio.wav`。
 交付结构和接入方法见 [references/video-handoff.md](references/video-handoff.md)。
 
 时长来自实际 PCM 采样数。开启官方字幕参数且平台实际返回时，保存真实

@@ -60,7 +60,7 @@ On Windows use the skill-local interpreter directly:
 ```powershell
 python -m venv --system-site-packages "<skill>/.venv"
 & "<skill>/.venv/Scripts/python.exe" -m pip install "musicdl==2.14.2"
-& "<skill>/.venv/Scripts/python.exe" "<skill>/scripts/download_songs.py" --list "songs.txt" --out "F:/media/music"
+& "<skill>/.venv/Scripts/python.exe" "<skill>/scripts/download_songs.py" --list "songs.txt" --out "./music_output"
 ```
 
 For title lists, use the verified batch workflow below. Keep authentication
@@ -112,7 +112,7 @@ Cookie / login is **optional**, not required for basic downloads. Only use when:
 
 User provides a share URL, e.g.
 
-`https://y.qq.com/n/ryqq_v2/playlist/4211293243`
+`<用户提供的歌单分享链接>`
 
 ```bash
 source "${SKILL_DIR}/.venv/bin/activate"

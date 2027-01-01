@@ -23,6 +23,7 @@ import urllib.request
 import uuid
 import wave
 import model_parameters as model_inputs
+from storage_paths import config_root
 
 
 VERSION = 1
@@ -66,8 +67,7 @@ def config_path():
     override = os.environ.get("VOICE_BRIDGE_CONFIG")
     if override:
         return Path(override).expanduser().resolve()
-    home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    return home / "config" / "voice-bridge" / "config.json"
+    return config_root() / "config.json"
 
 
 def read_json(path):
@@ -616,7 +616,7 @@ def public_prefix(value):
     return value
 
 
-def write_handoff(output, manifest, prefix):
+def write_handoff(output, manifest, prefix, target):
     asset = f"{prefix}/audio.wav"
     remotion = (
         'import {Html5Audio, staticFile} from "remotion";\n\n'
@@ -626,13 +626,15 @@ def write_handoff(output, manifest, prefix):
         f'  <Html5Audio src={{staticFile({json.dumps(asset)})}} />\n'
         ');\n'
     )
-    (output / "remotion.tsx").write_text(remotion, encoding="utf-8")
+    if target in ("remotion", "all"):
+        (output / "remotion.tsx").write_text(remotion, encoding="utf-8")
     fragment = (
         f'<audio id="voiceover" src="{html.escape(asset, quote=True)}" '
         f'data-start="0" data-duration="{manifest["durationSeconds"]:.9f}" '
         'data-track-index="0" data-volume="1"></audio>\n'
     )
-    (output / "hyperframes.html").write_text(fragment, encoding="utf-8")
+    if target in ("hyperframes", "all"):
+        (output / "hyperframes.html").write_text(fragment, encoding="utf-8")
 
 
 def synthesize(args):
@@ -758,7 +760,8 @@ def synthesize(args):
         "wordTimingSource": "provider" if all_words else None, "words": all_words,
         "sha256": digest_file(master_path),
     }
-    write_handoff(output, manifest, prefix)
+    if args.handoff != "none":
+        write_handoff(output, manifest, prefix, args.handoff)
     atomic_json(output / "manifest.json", manifest)
     return {
         "audio": str(master_path), "manifest": str(output / "manifest.json"),
@@ -795,6 +798,8 @@ def parser():
     generate.add_argument("--output", required=True)
     generate.add_argument("--fps", type=float, default=30)
     generate.add_argument("--public-prefix", default="voiceover")
+    generate.add_argument("--handoff", choices=("none", "remotion", "hyperframes", "all"), default="none",
+                          help="Optional video framework snippets; default: audio and manifest only")
     generate.add_argument("--dry-run", action="store_true")
     generate.add_argument("--resume", action="store_true")
     from voice_library import add_commands

@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 import model_parameters as model_inputs
+from storage_paths import data_root
 
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
@@ -30,8 +31,7 @@ def catalog(bridge, provider="doubao"):
 def library_path(args):
     if args.library:
         return Path(args.library).expanduser().resolve()
-    home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    return home / "data" / "voice-bridge" / "samples"
+    return data_root() / "samples"
 
 
 def resolve_voice(value, data, bridge):

@@ -8,7 +8,7 @@ metadata:
 
 # sanbao-image-gen(图片生成服务)
 
-Use `scripts/gpt-image2.mjs` for GPT Image/Nano Banana generation, reference edits, and GPT Image 2.6 GIFs. Resolve the script relative to this file and run from the user's task directory. The executor uses its existing service adapters, not awesome-genmedia's each::labs routing.
+Use `scripts/gpt-image2.mjs` for GPT Image/Nano Banana generation, reference edits, and GPT Image 2.6 GIFs. Resolve the script relative to this file and run from the user's task directory. The executor uses the configured service adapters; preserve the user's selected service and model.
 
 ## 脚本入口
 
@@ -84,7 +84,7 @@ For delegated `--execution-config` calls, read [references/execution-config.md](
 
 ## Delivery and Failures
 
-Read `result = {...}` for absolute image paths, status, warnings, errors, and receipt path. Inspect each saved image's composition, text, ratio, and visible defects, then display all successful outputs using host-supported previews; Codex uses absolute-path Markdown images. Keep ordinary replies to images and necessary notes.
+Read `result = {...}` for absolute image paths, status, warnings, errors, and receipt path. Inspect each saved image's composition, text, ratio, and visible defects, then display all successful outputs using host-supported previews; use absolute-path Markdown images when the host supports them. Keep ordinary replies to images and necessary notes.
 
 When requested, use `result.info_summary` for model, actual size/ratio, saved count, quality, format, requested background, total time, and input/output tokens. Distinguish requested from actual values; background settings do not prove transparency. Batch tokens are totals; missing values stay unknown, not zero.
 

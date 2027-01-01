@@ -219,7 +219,7 @@ class ExportTests(unittest.TestCase):
         from watermark import TextWatermark
 
         base = Image.new("RGB", (900, 1200), "white")
-        marked = TextWatermark("@\u4e09\u5b9d").render(base)
+        marked = TextWatermark("\u6c34\u5370\u793a\u4f8b").render(base)
         self.assertEqual(marked.size, base.size)
         difference = ImageChops.difference(base, marked)
         for row in range(3):

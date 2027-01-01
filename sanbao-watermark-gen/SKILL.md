@@ -20,7 +20,7 @@ Use `scripts/watermark.py` for local PDF, HTML, and image processing. Do not upl
 
 ## Invocation
 
-Find a Python interpreter with `pymupdf` installed; image watermarks require `Pillow`. HTML additionally requires `beautifulsoup4`, `Pillow`, and `playwright` plus a local Chromium/Edge/Chrome browser. On this machine, use Python 3.11 at `D:/Program Files/Python/Python311/python.exe`. Run the helper's `--help` for arguments. Install only missing dependencies into a suitable local environment. `WATERMARK_BROWSER` can select a browser executable.
+Find a Python interpreter with `pymupdf` installed; image watermarks require `Pillow`. HTML additionally requires `beautifulsoup4`, `Pillow`, and `playwright` plus a local Chromium/Edge/Chrome browser. Use an available Python interpreter in the user’s environment. Run the helper's `--help` for arguments. Install only missing dependencies into a suitable local environment. `WATERMARK_BROWSER` can select a browser executable.
 
 Resolve a local PDF, HTML/HTM, static image file, or folder and the watermark content. Image targets require `Pillow`. Choose one content type per job: `--text`, UTF-8 `--text-file`, or `--image PATH` (the Logo asset, not the target). If content is absent, ask for text or a local image; never silently reuse content from a previous job. A folder mixing PDF, HTML, and image targets requires `--format pdf|html|image`; do not silently omit a format. `--recursive` includes subfolders only when requested. The exact Logo asset path is excluded from batch targets.
 
@@ -29,19 +29,19 @@ Text supports multiple lines and the exact variables `{日期}` / `{date}` (loca
 Examples, relative to this skill directory:
 
 ```powershell
-python scripts/watermark.py preview "C:/docs/input.pdf" --text "内部资料 {日期}"
-python scripts/watermark.py preview "C:/docs" --text "内部资料" --pages "2-5,8" --skip-first
-python scripts/watermark.py preview "C:/docs/input.pdf" --image "C:/brand/logo.png"
-python scripts/watermark.py preview "C:/docs" --image "C:/brand/logo.png" --position bottom-right --image-width 18 --opacity 0.35
-python scripts/watermark.py preview "C:/docs/input.pdf" --image "C:/brand/logo.png" --mode tile --angle 45
-python scripts/watermark.py preview "C:/docs/report.html" --text "内部资料 {日期}"
-python scripts/watermark.py preview "C:/docs/report.html" --image "C:/brand/logo.png" --position bottom-right
-python scripts/watermark.py preview "C:/docs" --format html --text "内部资料"
-python scripts/watermark.py preview "C:/photos/photo.jpg" --text "内部资料 {日期}"
-python scripts/watermark.py preview "C:/photos/photo.png" --image "C:/brand/logo.png" --position bottom-right
-python scripts/watermark.py preview "C:/photos" --format image --text "仅供审阅"
-python scripts/watermark.py apply --job "C:/docs/watermarked/.previews/JOB/job.json" --confirm-preview
-python scripts/watermark.py apply "C:/docs/input.pdf" --text "仅供审阅"
+python scripts/watermark.py preview "./docs/input.pdf" --text "内部资料 {日期}"
+python scripts/watermark.py preview "./docs" --text "内部资料" --pages "2-5,8" --skip-first
+python scripts/watermark.py preview "./docs/input.pdf" --image "./brand/logo.png"
+python scripts/watermark.py preview "./docs" --image "./brand/logo.png" --position bottom-right --image-width 18 --opacity 0.35
+python scripts/watermark.py preview "./docs/input.pdf" --image "./brand/logo.png" --mode tile --angle 45
+python scripts/watermark.py preview "./docs/report.html" --text "内部资料 {日期}"
+python scripts/watermark.py preview "./docs/report.html" --image "./brand/logo.png" --position bottom-right
+python scripts/watermark.py preview "./docs" --format html --text "内部资料"
+python scripts/watermark.py preview "./photos/photo.jpg" --text "内部资料 {日期}"
+python scripts/watermark.py preview "./photos/photo.png" --image "./brand/logo.png" --position bottom-right
+python scripts/watermark.py preview "./photos" --format image --text "仅供审阅"
+python scripts/watermark.py apply --job "./docs/watermarked/.previews/JOB/job.json" --confirm-preview
+python scripts/watermark.py apply "./docs/input.pdf" --text "仅供审阅"
 ```
 
 ## Preview And Confirmation
