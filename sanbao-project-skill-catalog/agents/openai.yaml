@@ -1,3 +1,4 @@
 interface:
   display_name: "sanbao-project-skill-catalog(项目技能一览)"
-  short_description: "列出项目中的技能、用途、典型任务及部署位置，默认使用当前工作目录"
+  short_description: "以四列查看项目技能、用途、典型任务和部署位置"
+  default_prompt: "使用 $sanbao-project-skill-catalog，列出当前项目的技能、能做什么、典型任务和部署位置。"

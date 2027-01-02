@@ -33,6 +33,11 @@
       "expected_skill": "sanbao-project-skill-catalog"
     },
     {
+      "id": "catalog-project-deployment-locations",
+      "prompt": "列出这个项目提供的技能，并标明每个技能部署到哪里了。",
+      "expected_skill": "sanbao-project-skill-catalog"
+    },
+    {
       "id": "installed-global",
       "prompt": "我已经安装了哪些技能，哪些被禁用了？",
       "expected_skill": "sanbao-skill-explainer"
