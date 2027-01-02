@@ -21,7 +21,7 @@ Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频�
 | [sanbao-project-explainer](sanbao-project-explainer/SKILL.md) | 解读项目用途、典型场景、部署准备和输入输出，推荐适合智能体的使用入口 | 判断一个项目能帮自己做什么，并把首次任务交给智能体 |
 | [sanbao-project-skill-catalog](sanbao-project-skill-catalog/SKILL.md) | 默认查看当前工作区，展示技能、能做什么、典型任务和部署位置四列 | 浏览项目提供的技能，为手头的任务选一个入口，并查看它装在哪 |
 | [sanbao-skill-explainer](sanbao-skill-explainer/SKILL.md) | 无参数展示四列部署总览；可单独查看会话可用技能，也可按五节解读指定技能 | 查技能装在哪、当前能不能用，或了解某个技能的能力与调用方法 |
-| [sanbao-skill-project-linker](sanbao-skill-project-linker/SKILL.md) | 将项目中的技能链接到智能体发现目录，管理副本替换、链接迁移和备份 | 以本仓库为唯一维护源，安装或更新本地技能入口 |
+| [sanbao-skill-project-linker](sanbao-skill-project-linker/SKILL.md) | 将项目技能链接到用户级共享目录或指定智能体 | 链接安装本地技能，只维护项目里的源码 |
 | [sanbao-video-gen](sanbao-video-gen/SKILL.md) | 使用 Seedance、MiniMax 生成视频片段，查询与下载任务，管理 Seedance 素材 | 根据文字、图片或首尾帧生成短视频片段 |
 | [sanbao-watermark-gen](sanbao-watermark-gen/SKILL.md) | 给本地 PDF、HTML 和静态图片添加文字或 Logo 水印，支持预览和批处理 | 给一批课程资料添加统一水印 |
 | [sanbao-xuexi-ziliao-baozang](sanbao-xuexi-ziliao-baozang/SKILL.md) | 采集微信“学习资料大宝藏”指定模块的资料页、网盘链接和展示图，生成可点击 Excel | 按模块整理资料清单与全部展示图，不下载网盘内文件 |
@@ -50,34 +50,22 @@ $skill-installer 从 liuzhilun0311/sanbao-skills 安装 sanbao-project-explainer
 
 ### 方式二：克隆仓库并建立链接
 
-适合希望通过 Git 更新技能、只维护一份源文件的用户。需要 Git 和 Python 3.10+；Windows 使用目录联接（Junction），macOS/Linux 使用目录符号链接。
+适合希望通过 Git 更新技能、只维护一份源文件的用户。保留仓库的本地副本，并使用能创建本地目录链接的智能体；无需为此安装 Python。
 
 ```sh
 git clone https://github.com/liuzhilun0311/sanbao-skills.git
 cd sanbao-skills
 ```
 
-先预览安装计划。以下命令从仓库根目录运行，只选择两个技能；将 `<技能发现目录绝对路径>` 替换为所用宿主的真实目录：
+在智能体对话中说明技能和安装位置，例如：「把当前项目的 `sanbao-project-explainer` 和 `sanbao-skill-explainer` 链接到全局。」也可以要求「先预览」。如果已安装 `sanbao-skill-project-linker`，可以在请求前加 `$sanbao-skill-project-linker`。
 
-```sh
-python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --skills-dir "<技能发现目录绝对路径>"
-```
-
-确认计划后，加上 `--apply` 执行：
-
-```sh
-python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-explainer ./sanbao-skill-explainer --skills-dir "<技能发现目录绝对路径>" --apply
-```
-
-将示例中的两个目录替换为需要安装的技能目录即可。macOS/Linux 如果使用 `python3` 命令，请相应替换 `python`。
-
-已有同名副本或不同链接时，脚本默认拒绝覆盖。确实需要替换时，先去掉 `--apply` 并增加 `--replace` 查看计划，再加 `--apply` 执行；旧入口会备份到用户状态目录（macOS/Linux：`~/.local/state/sanbao-skill-project-linker/backups/`；Windows：`~/AppData/Local/sanbao-skill-project-linker/backups/`），也可用 `--backup-root` 指定绝对路径，结果中会给出清单位置。更多客户端、迁移与恢复说明见[技能链接管理](sanbao-skill-project-linker/SKILL.md)。
+「全局」指用户级共享目录 `~/.agents/skills/`。只给某个智能体用时，说出智能体名称，或直接提供它的技能发现目录。已有同名副本或不同链接时，链接安装会停止并说明冲突。
 
 链接安装后应保留仓库目录。需要更新时在仓库中运行 `git pull --ff-only`；若有本地修改或分支分歧，先处理 Git 提示。移动仓库后需要重新建立链接。
 
 ### 确认安装与调用
 
-安装到所用智能体明确支持的技能发现目录；自定义目录可用 `--skills-dir "<绝对路径>"`。`--client codex` 等参数只是对应目录的快捷写法，不代表所有技能对该宿主均已验证。通过宿主技能列表检查是否发现入口；必要时新建会话或重新加载。
+通过所用智能体的技能列表检查是否发现入口；必要时新建会话或重新加载。
 
 调用示例（在智能体对话中输入，不是终端命令）：
 
