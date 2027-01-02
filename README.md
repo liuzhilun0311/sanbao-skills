@@ -18,7 +18,7 @@ Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频�
 | [sanbao-music-lib](sanbao-music-lib/SKILL.md) | 从本地背景音乐库和歌曲库选曲，定位真实文件并按需复制到项目 | 根据视频情绪和使用位置推荐本地配乐 |
 | [sanbao-pdf-to-images](sanbao-pdf-to-images/SKILL.md) | 将 PDF 按页导出为编号图片，自动分析清晰度并生成质量报告，可选文字水印 | 批量把讲义 PDF 转成 PNG 图片 |
 | [sanbao-poster-gen](sanbao-poster-gen/SKILL.md) | 将标题、价格、日期、Logo、二维码等排成竖版中文海报或社交封面 | 制作课程招生海报、小红书封面 |
-| [sanbao-project-explainer](sanbao-project-explainer/SKILL.md) | 只读解读软件项目与代码仓库的用途、接入方式、使用条件和首次任务步骤 | 判断一个开源项目是否适合自己，以及如何开始使用 |
+| [sanbao-project-explainer](sanbao-project-explainer/SKILL.md) | 解读项目用途、典型场景、部署准备和输入输出，推荐适合智能体的使用入口 | 判断一个项目能帮自己做什么，并把首次任务交给智能体 |
 | [sanbao-project-skill-catalog](sanbao-project-skill-catalog/SKILL.md) | 展示指定本地项目或文件夹中的技能、用途和典型任务，默认查看当前工作目录 | 快速了解某个项目提供哪些技能，以及各技能适合处理什么任务 |
 | [sanbao-skill-explainer](sanbao-skill-explainer/SKILL.md) | 只读查看技能清单、启用状态和来源，详细解读指定技能 | 查看有哪些技能，或解释某个 SKILL.md 的能力与调用方法 |
 | [sanbao-skill-project-linker](sanbao-skill-project-linker/SKILL.md) | 将项目中的技能链接到智能体发现目录，管理副本替换、链接迁移和备份 | 以本仓库为唯一维护源，安装或更新本地技能入口 |
@@ -82,7 +82,7 @@ python sanbao-skill-project-linker/scripts/link_skills.py link ./sanbao-project-
 调用示例（在智能体对话中输入，不是终端命令）：
 
 ```text
-$sanbao-project-explainer 解读这个仓库的用途、使用条件和第一次任务怎么做：<仓库链接或本地路径>
+$sanbao-project-explainer 解读 <仓库链接或本地路径>，告诉我它能做什么、适合用在哪些场景、怎样交给智能体用，以及需要什么输入、能得到什么结果。
 
 $sanbao-image-to-prompt 提炼这张参考图的画风，并写两段可替换主题的提示词。
 
