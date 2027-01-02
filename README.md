@@ -20,7 +20,7 @@ Sanbao 维护的智能体技能集合，覆盖图文创作、图片与音视频�
 | [sanbao-poster-gen](sanbao-poster-gen/SKILL.md) | 将标题、价格、日期、Logo、二维码等排成竖版中文海报或社交封面 | 制作课程招生海报、小红书封面 |
 | [sanbao-project-explainer](sanbao-project-explainer/SKILL.md) | 解读项目用途、典型场景、部署准备和输入输出，推荐适合智能体的使用入口 | 判断一个项目能帮自己做什么，并把首次任务交给智能体 |
 | [sanbao-project-skill-catalog](sanbao-project-skill-catalog/SKILL.md) | 展示指定本地项目或文件夹中的技能、用途和典型任务，默认查看当前工作目录 | 快速了解某个项目提供哪些技能，以及各技能适合处理什么任务 |
-| [sanbao-skill-explainer](sanbao-skill-explainer/SKILL.md) | 只读查看技能清单、启用状态和来源，详细解读指定技能 | 查看有哪些技能，或解释某个 SKILL.md 的能力与调用方法 |
+| [sanbao-skill-explainer](sanbao-skill-explainer/SKILL.md) | 无参数展示四列部署总览；可单独查看会话可用技能，也可按五节解读指定技能 | 查技能装在哪、当前能不能用，或了解某个技能的能力与调用方法 |
 | [sanbao-skill-project-linker](sanbao-skill-project-linker/SKILL.md) | 将项目中的技能链接到智能体发现目录，管理副本替换、链接迁移和备份 | 以本仓库为唯一维护源，安装或更新本地技能入口 |
 | [sanbao-video-gen](sanbao-video-gen/SKILL.md) | 使用 Seedance、MiniMax 生成视频片段，查询与下载任务，管理 Seedance 素材 | 根据文字、图片或首尾帧生成短视频片段 |
 | [sanbao-watermark-gen](sanbao-watermark-gen/SKILL.md) | 给本地 PDF、HTML 和静态图片添加文字或 Logo 水印，支持预览和批处理 | 给一批课程资料添加统一水印 |
